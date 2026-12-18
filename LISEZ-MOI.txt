@@ -1,0 +1,27 @@
+INVENTAIRE CS GRISOLLES – INSTALLATION (environ 20 minutes)
+
+1. CRÉER LE PROJET FIREBASE (gratuit)
+   - console.firebase.google.com > « Ajouter un projet » (Analytics inutile).
+   - Roue dentée > Paramètres du projet > « Vos applications » > icône Web (</>) > enregistrer l'app.
+   - Copiez l'objet de configuration affiché et collez ses valeurs dans le fichier config.js.
+
+2. ACTIVER L'AUTHENTIFICATION
+   - Build > Authentication > Commencer > onglet « Sign-in method » > activer « Anonyme ».
+
+3. CRÉER LA BASE
+   - Build > Firestore Database > Créer une base (région europe-west, mode production).
+   - Onglet « Règles » : collez le contenu de firestore.rules puis « Publier ».
+
+4. HÉBERGER (HTTPS obligatoire pour l'installation)
+   Option simple : Firebase Hosting
+   - Build > Hosting > Commencer, puis suivre les étapes avec firebase-tools (npm i -g firebase-tools ; firebase login ; firebase init hosting ; firebase deploy) en indiquant ce dossier comme dossier public.
+   Autre option : GitHub Pages ou tout hébergeur HTTPS : déposez tous les fichiers de ce dossier.
+
+5. INSTALLER SUR ANDROID
+   - Ouvrir l'adresse dans Chrome > menu ⋮ > « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
+   - Partager l'adresse aux agents (SMS, WhatsApp…).
+
+NOTES
+- Sans réseau, les saisies sont gardées sur le téléphone puis envoyées au retour de la connexion.
+- Sécurité : toute personne ayant l'adresse peut lire et écrire. Ne la diffusez qu'aux agents. Pour restreindre davantage (code d'accès, comptes Google), demandez-moi.
+- Pour modifier les listes de matériel : variable DEF au début du script de index.html.
