@@ -17,11 +17,60 @@ INVENTAIRE CS GRISOLLES – INSTALLATION (environ 20 minutes)
    - Build > Hosting > Commencer, puis suivre les étapes avec firebase-tools (npm i -g firebase-tools ; firebase login ; firebase init hosting ; firebase deploy) en indiquant ce dossier comme dossier public.
    Autre option : GitHub Pages ou tout hébergeur HTTPS : déposez tous les fichiers de ce dossier.
 
-5. INSTALLER SUR ANDROID
-   - Ouvrir l'adresse dans Chrome > menu ⋮ > « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
-   - Partager l'adresse aux agents (SMS, WhatsApp…).
+5. INSTALLER SUR LES TÉLÉPHONES
+   - Envoyez simplement l'adresse aux agents (SMS, WhatsApp…). En ouvrant le lien, l'application
+     affiche elle-même la marche à suivre :
+     · Android / Chrome : un bouton « Installer » (une touche, puis confirmer).
+     · iPhone / Safari : 3 étapes guidées (Partager > Sur l'écran d'accueil > Ajouter).
+     · Lien ouvert dans WhatsApp, Messenger… : bouton « Ouvrir dans Chrome » (Android) ou
+       consigne « Ouvrir dans Safari » (iPhone), car ces applications bloquent l'installation.
+   - Une installation 100 % automatique n'existe pas : Android et iOS imposent au moins une
+     action de l'utilisateur.
+
+6. ENVOI AUTOMATIQUE PAR E-MAIL + TABLEAU GOOGLE (environ 5 minutes)
+   - Connectez-vous à Google avec spgrisolles.materiels@gmail.com, puis ouvrez script.google.com > « Nouveau projet ».
+   - Effacez le contenu, collez tout le fichier envoi-inventaire.gs, enregistrez (icône disquette).
+   - En haut, choisissez la fonction « installer » puis ▶ Exécuter. Acceptez les autorisations
+     (« Paramètres avancés » > « Accéder au projet » si Google affiche un avertissement).
+     Vous recevez un e-mail de test avec le lien du tableau « Inventaires CS Grisolles ».
+   - « Déployer » > « Nouveau déploiement » > type « Application Web » :
+     Exécuter en tant que : Moi ; Qui a accès : Tout le monde. Déployer, puis copiez l'URL (finit par /exec).
+   - Collez cette URL dans config.js, ligne window.ENVOI_URL="...", puis remettez les fichiers en ligne.
+   - Le mot de passe JETON du script et ENVOI_JETON de config.js sont déjà identiques : n'y touchez pas.
+   - Inventaires validés avant cette étape : Historique > « Recopier tout dans le tableau Google »
+     (sans e-mail, sans doublon).
 
 NOTES
 - Sans réseau, les saisies sont gardées sur le téléphone puis envoyées au retour de la connexion.
 - Sécurité : toute personne ayant l'adresse peut lire et écrire. Ne la diffusez qu'aux agents. Pour restreindre davantage (code d'accès, comptes Google), demandez-moi.
 - Pour modifier les listes de matériel : variable DEF au début du script de index.html.
+
+NOUVEAUTÉS (décembre 2026)
+- Ajout de MPR, RMO, ER et LOTS VTU (repris des Google Forms).
+- « Valider l'inventaire » archive l'inventaire, vide la fiche et revient à l'accueil :
+  l'inventaire suivant repart d'une fiche vierge.
+- Chaque inventaire validé est conservé (collection « archives » de Firestore) et visible
+  dans Historique, même s'il y en a plusieurs dans la semaine.
+- Historique > « Tableau Excel (.csv) » / « Sauvegarde complète (.json) » : télécharge
+  tous les inventaires validés, point par point.
+- Aucune modification des règles Firestore n'est nécessaire.
+
+MISE À JOUR SÉCURITÉ DES DONNÉES (décembre 2026)
+- Chaque inventaire validé part par e-mail à spgrisolles.materiels@gmail.com et s'ajoute au
+  tableau Google (onglets « Inventaires » et « Détail »). Sans réseau, l'envoi attend sur le
+  téléphone et part tout seul au retour de la connexion.
+- Si un autre sapeur a saisi des points sur le même engin depuis moins de 20 minutes, son nom
+  s'affiche en haut de la fiche et la validation demande une confirmation.
+
+ERGONOMIE (décembre 2026)
+- Accueil : chaque engin affiche « À faire », « En cours n/N » ou « Fait ✔ » pour la semaine ;
+  les engins en cours et à faire passent en premier.
+- Une section terminée (OK / Tout OK) se referme et la suivante s'ouvre toute seule.
+- Barre du bas toujours visible : avancement + bouton « Valider l'inventaire ».
+- « Manque » / « HS » ouvre directement le clavier sur la précision ; retoucher le même bouton annule.
+- Nom : choisi une fois parmi les noms déjà utilisés (orthographe unifiée), puis mémorisé.
+- Vibration à chaque point, contraste renforcé, en-tête réduit (pastille verte = connecté,
+  orange = hors réseau, rouge = problème ; touchez-la pour le détail).
+- Case « Afficher seulement les points restants ».
+- Bouton Auto / Clair / Sombre en haut à droite.
+- Photos par compartiment : envoyez-les, elles s'ajoutent comme pour le Sac 2 en 1.
