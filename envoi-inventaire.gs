@@ -23,14 +23,15 @@ function doPost(e) {
     var ids = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues().map(function (r) { return r[0]; }) : [];
     if (ids.indexOf(d.id) >= 0) return sortie("déjà reçu");
 
-    sh.appendRow([d.id, d.dateFr, d.week, d.veh, d.by, d.nbad, d.nunch, d.general, d.rapport].map(sur));
+    if (!sh.getRange(1, 10).getValue()) sh.getRange(1, 10, 1, 2).setValues([["Type", "Motif"]]);
+    sh.appendRow([d.id, d.dateFr, d.week, d.veh, d.by, d.nbad, d.nunch, d.general, d.rapport, d.type || "Hebdomadaire", d.motif || ""].map(sur));
     var det = ss.getSheetByName("Détail");
     if (d.rows && d.rows.length) {
       var lignes = d.rows.map(function (r) { return [d.dateFr, d.week, d.veh, d.by].concat(r).map(sur); });
       det.getRange(det.getLastRow() + 1, 1, lignes.length, 9).setValues(lignes);
     }
     if (!d.silent) {
-      var sujet = "Inventaire " + d.veh + " – " + d.dateFr + " – " +
+      var sujet = (d.type === "Inopiné" ? "Inventaire INOPINÉ " : "Inventaire ") + d.veh + (d.motif ? " (" + d.motif + ")" : "") + " – " + d.dateFr + " – " +
         (d.nbad ? d.nbad + " anomalie(s)" : "RAS") + (d.nunch ? " – " + d.nunch + " non contrôlé(s)" : "");
       MailApp.sendEmail(DEST, sujet, d.rapport + "\n\nTableau de suivi : " + ss.getUrl());
     }

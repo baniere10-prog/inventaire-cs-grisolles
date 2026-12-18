@@ -74,3 +74,22 @@ ERGONOMIE (décembre 2026)
 - Case « Afficher seulement les points restants ».
 - Bouton Auto / Clair / Sombre en haut à droite.
 - Photos par compartiment : envoyez-les, elles s'ajoutent comme pour le Sac 2 en 1.
+
+VERROUILLAGE + INVENTAIRES INOPINÉS (décembre 2026)
+À FAIRE UNE FOIS :
+ 1. Firebase > Firestore Database > onglet « Règles » : remplacez tout par le contenu du nouveau
+    fichier firestore.rules, puis « Publier ». (Sans cette étape, le verrouillage n'est pas actif.)
+    Vérification possible dans le même onglet avec « Rules Playground » : une mise à jour (update)
+    sur /archives/xxx doit être refusée.
+ 2. Si le script d'envoi est déjà installé : dans script.google.com, recollez envoi-inventaire.gs,
+    enregistrez, puis Déployer > Gérer les déploiements > ✏️ > Version : « Nouvelle version » >
+    Déployer (l'adresse /exec ne change pas).
+FONCTIONNEMENT :
+- Un inventaire validé (hebdomadaire ou inopiné) ne peut plus être modifié ni supprimé par
+  personne depuis l'application ou un téléphone : la base le refuse. Seul le propriétaire du
+  compte Firebase garde un accès d'administration depuis la console. Pour corriger une erreur,
+  on refait un inventaire : les deux restent visibles dans l'historique.
+- Accueil > « ⚡ Inopiné » : inventaire hors planning (retour d'intervention, matériel utilisé,
+  contrôle…). Motif obligatoire, n° d'intervention facultatif. On peut ne contrôler que les
+  sections concernées. Il n'efface pas l'inventaire hebdomadaire en cours et ne compte pas
+  comme inventaire de la semaine. E-mail et tableau Google indiquent « INOPINÉ » et le motif.

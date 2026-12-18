@@ -1,8 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if request.auth != null;
+    function connecte() { return request.auth != null; }
+
+    // Inventaires validés : création seulement, jamais modifiés ni supprimés.
+    match /archives/{id} {
+      allow read, create: if connecte();
+      allow update, delete: if false;
+      match /{rest=**} {
+        allow read: if connecte();
+        allow write: if false;
+      }
+    }
+    match /archdet/{id} {
+      allow read, create: if connecte();
+      allow update, delete: if false;
+    }
+
+    // Fiches en cours de saisie.
+    match /inv/{id} {
+      allow read, create: if connecte();
+      // Une fiche validée avec l'ancienne version (champ « rapport ») est figée elle aussi.
+      allow update: if connecte() && (!('rapport' in resource.data) ||
+        !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['rapport', 'at', 'by', 'nbad', 'nunch', 'general', 'veh', 'week']));
+      allow delete: if connecte() && !('rapport' in resource.data);
+      match /pts/{p} {
+        allow read, write: if connecte();
+      }
+    }
+
+    // Problèmes marqués résolus : ajout seulement.
+    match /resolus/{id} {
+      allow read, create: if connecte();
+      allow update, delete: if false;
+    }
+
+    // Points ajoutés aux listes.
+    match /config/{id} {
+      allow read, write: if connecte();
     }
   }
 }
