@@ -163,3 +163,31 @@ RÉSOLUTION DES PROBLÈMES : ADMINISTRATEURS UNIQUEMENT (décembre 2026)
 - Le « code encadrement » (document encadrement/code) n'est plus utilisé : on peut le supprimer.
   Seul le document encadrement/admin (code administrateur) est nécessaire.
 - Republier firestore.rules.
+
+PAGE DE GARDE « CE WEEK-END » (décembre 2026)
+- L'application s'ouvre sur « 🏠 Ce week-end » : dates du week-end, avancement, une carte par
+  tâche (engins prévus, partie du FPTSR, nettoyage du casernement) avec À faire / En cours / Fait
+  (par qui, quand, anomalies). Toucher une carte ouvre la vérification.
+- Puis : problèmes ouverts, aperçu du week-end prochain, bouton « ⚡ Inventaire inopiné ».
+- Après chaque validation, retour sur cette page.
+- Le reste est dans les onglets : Véhicules, Problèmes, Casernement, Planning, Historique (et Admin).
+
+ÉQUIPES D'ASTREINTE ET REMISE À ZÉRO (décembre 2026)
+- Calendrier d'astreinte 2027 intégré jour par jour (lu au pixel près sur le document, puis
+  vérifié par une 2e lecture et une comparaison visuelle mois par mois) et composition
+  théorique des 4 équipes.
+- Page « Ce week-end » : équipe d'astreinte du week-end (vendredi 20 h – lundi 5 h) avec ses
+  membres ; carte « Astreinte de ce soir » ; équipe du week-end suivant.
+- Planning : équipe d'astreinte de chaque week-end.
+- Choix du nom : les membres de l'équipe d'astreinte sont proposés en premier.
+- Chaque inventaire validé enregistre l'équipe d'astreinte (visible dans le rapport et l'e-mail).
+- 1er au 3 janvier : pas d'équipe désignée. 9 au 20 mai : équipe mixte (voyage de l'amicale, personnel de plusieurs équipes) ;
+  week-end du 8-9 mai : Équipe 3 le vendredi et le samedi, dimanche 9 en équipe mixte. Les inventaires et le nettoyage restent prévus.
+- Avant le 1er janvier 2027 : « calendrier 2027 seulement ».
+- Admin > « Remise à zéro des compteurs » : repart de zéro (tâches, en cours, problèmes,
+  nettoyage, planning, historique) SANS RIEN EFFACER ; annulable.
+
+CHOIX DU NOM PAR MENU DÉROULANT (décembre 2026)
+- Le nom se choisit dans une liste : l'équipe d'astreinte en premier, puis les autres équipes
+  (ordre alphabétique), puis les autres noms déjà utilisés, et « ✎ Autre nom (à saisir)… ».
+- Le nom est mémorisé sur le téléphone ; « Changer » pour en choisir un autre.
