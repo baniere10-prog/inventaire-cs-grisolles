@@ -97,13 +97,13 @@ FONCTIONNEMENT :
 PLANNING DES WEEK-ENDS (décembre 2026)
 - Onglet « 📅 Planning » : matériel à vérifier chaque week-end de S51 2026 à S52 2027,
   avec ✔ quand l'inventaire est validé. Règle reprise du tableau affiché au centre
-  (semaines 1 à 20), prolongée : VSAV + Local et pharma / FPTSR (une moitié sur deux) /
+  (semaines 1 à 20), prolongée : VSAV + désinfection / FPTSR (une moitié sur deux) /
   VLU + MPR, RMO ou ER / CCFM ×2 puis CCGC ×2 / VTU puis LOT VTU. Le cycle repart à la
   semaine 1 chaque année.
 - Accueil : encadré « Ce week-end » ; les engins prévus passent en premier.
 - FPTSR : choix de la partie (Cabine / côté gauche, Côté droit toit et arrière, Complet),
   présélectionnée selon le planning, d'après les fiches papier FN-011-DT.
-- « Local et pharma » : pas encore de liste dans l'application.
+- « Désinfection VSAV » : affichée avec le VSAV, à consigner dans le cahier de suivi désinfection.
 
 NETTOYAGE DU CASERNEMENT (décembre 2026)
 - Onglet « 🧹 Casernement » : zone à nettoyer ce week-end (colonne Casernement du tableau),
@@ -199,3 +199,35 @@ INVENTAIRE DÉJÀ FAIT (décembre 2026)
 - Si quelqu'un valide pendant qu'un autre sapeur a la fiche ouverte, la fiche bascule
   automatiquement sur « déjà fait ».
 - Les inventaires inopinés restent toujours possibles.
+- Liste des noms : « Chef de centre : CDC FERNANDEZ » ajouté hors équipes. Le nom « minou »
+  (saisi lors d'un essai) est masqué de la liste. Pour masquer d'autres noms d'essai, les
+  ajouter dans NOMS_MASQUES dans index.html (ou me le demander).
+
+VSAV : NIVEAUX, PNEUS, FREINS ET DOCUMENTS (décembre 2026)
+- Nouvelle section affichée juste après « Mécanique » : liquide de refroidissement, liquide
+  de frein, lave-glace, état et pression des pneumatiques, essai des freins, contrôle technique
+  en cours de validité, assurance en cours de validité (attestation à bord).
+- Carburant et AdBlue restent dans « Mécanique ». Les points existants ne bougent pas
+  (les inventaires en cours ne sont pas décalés).
+- Section « Documents » (affichée après « Mécanique ») : contrôle technique + assurance sur
+  VLU, VTU, FPTSR (dans chacune des deux parties), CCFM, CCGC. Rien d’ajouté sur les remorques.
+
+REPARTIR DE ZÉRO (supprimer les essais)
+- La liste des noms ne propose plus les « noms déjà utilisés » : seulement les équipes, le chef
+  de centre et « Autre nom ».
+- Pour SUPPRIMER réellement les inventaires d'essai (irréversible) : console Firebase >
+  Firestore Database > Données. Pour chacune de ces collections : survoler son nom > ⋮ >
+  « Supprimer la collection » > confirmer :
+     archives · archdet · inv · resolus · casernement · preuves (si elle existe)
+  NE PAS supprimer : config · encadrement · admins (codes, points ajoutés, appareils admin).
+- Copies à nettoyer à la main si le mail automatique était installé : e-mails d'essai dans
+  spgrisolles.materiels, et lignes du tableau Google « Inventaires CS Grisolles ».
+- Chaque téléphone retient le dernier nom choisi : bouton « Changer » sur la fiche.
+
+DÉSINFECTION VSAV ET DATES DE PÉREMPTION (décembre 2026)
+- Planning : « Local et pharma » remplacé par « Désinfection VSAV » (à consigner dans le
+  cahier de suivi désinfection du VSAV).
+- Sac 2 en 1 du VSAV : badge « 📅 Péremption » sur 24 points stériles ou périssables (sondes
+  d'aspiration, bandelettes et autopiqueurs glycémie, NaCl, glucose 30 %, gel hydroalcoolique,
+  compresses brûlures, champs stériles, coussins compressifs, pansements stériles, compresses
+  stériles, Dakin, Opsite/Tegaderm, BAVU et filtre). Produit périmé : HS + date en précision.
