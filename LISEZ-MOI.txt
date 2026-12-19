@@ -116,3 +116,22 @@ NETTOYAGE DU CASERNEMENT (décembre 2026)
 - E-mail et tableau Google : « Nettoyage casernement – zone – date ».
 - IMPORTANT : republier firestore.rules (nouvelle section « casernement ») et, si le script
   d'envoi est installé, recoller envoi-inventaire.gs + nouvelle version du déploiement.
+
+VALIDATION, RÉSOLUTION ET PLANNING CLIQUABLE (décembre 2026)
+- « Valider l'inventaire » ouvre un récapitulatif : nombre d'OK / anomalies / non contrôlés,
+  liste des anomalies avec précision, points non contrôlés par section, alertes (autre sapeur
+  en cours, anomalie sans précision). Boutons « Revenir à la fiche » / « Confirmer et valider ».
+- Résoudre un problème : réservé aux sous-officiers et officiers. Il faut choisir son grade,
+  indiquer l'action réalisée et saisir le CODE ENCADREMENT. La base vérifie le code elle-même ;
+  il n'est écrit nulle part dans l'application.
+- Planning et accueil : chaque bulle est cliquable et ouvre la vérification (engin, partie du
+  FPTSR, ou nettoyage du casernement).
+
+À FAIRE UNE FOIS – CRÉER LE CODE ENCADREMENT (sans lui, personne ne peut résoudre) :
+ 1. Publier le nouveau firestore.rules (onglet Règles > Publier).
+ 2. Firestore Database > onglet Données > « + Commencer une collection » :
+    ID de collection : encadrement   → Suivant
+    ID du document : code
+    Champ : cle   Type : string   Valeur : le code choisi (au moins 6 caractères) → Enregistrer
+ 3. Communiquer ce code uniquement aux sous-officiers et officiers.
+    Pour le changer : modifier la valeur du champ « cle » dans la console.
