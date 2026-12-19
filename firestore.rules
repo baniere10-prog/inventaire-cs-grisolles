@@ -3,6 +3,11 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function connecte() { return request.auth != null; }
 
+    // Appareil administrateur : enregistré dans /admins/<identifiant de l'appareil>
+    function estAdmin() {
+      return connecte() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     // Inventaires validés : création seulement, jamais modifiés ni supprimés.
     match /archives/{id} {
       allow read, create: if connecte();
@@ -36,36 +41,31 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Code encadrement (sous-officiers et officiers) : créé à la main dans la console,
-    // jamais lisible ni modifiable depuis l'application
+    // Codes (administrateur) : créés à la main dans la console, jamais lisibles
     match /encadrement/{doc} {
       allow read, write: if false;
     }
-    function codeOk(c) {
-      return c == get(/databases/$(database)/documents/encadrement/code).data.cle;
-    }
 
-    // Preuve du code saisi pour une résolution : jamais lisible
-    match /preuves/{id} {
-      allow read, update, delete: if false;
-      allow create: if connecte() && codeOk(request.resource.data.cle);
-    }
-
-    // Problèmes résolus : uniquement par un sous-officier ou officier ayant le code,
-    // ajout seulement
+    // Problèmes résolus : uniquement depuis un appareil administrateur, ajout seulement
     match /resolus/{id} {
       allow read: if connecte();
-      allow create: if connecte()
-        && request.resource.data.grade in ['Sergent', 'Sergent-chef', 'Adjudant', 'Adjudant-chef',
-             'Major', 'Lieutenant', 'Capitaine', 'Commandant', 'Lieutenant-colonel', 'Colonel',
-             'Infirmier (ISP)', 'Médecin', 'Pharmacien']
-        && codeOk(getAfter(/databases/$(database)/documents/preuves/$(id)).data.cle);
+      allow create: if estAdmin();
       allow update, delete: if false;
     }
 
-    // Points ajoutés aux listes.
+    // Appareils administrateurs : un appareil s'inscrit lui-même avec le code administrateur
+    match /admins/{u} {
+      allow read: if connecte() && request.auth.uid == u;
+      allow create: if connecte() && request.auth.uid == u
+        && request.resource.data.cle == get(/databases/$(database)/documents/encadrement/admin).data.cle;
+      allow delete: if connecte() && request.auth.uid == u;
+      allow update: if false;
+    }
+
+    // Points ajoutés aux listes : lecture pour tous, modification par un administrateur
     match /config/{id} {
-      allow read, write: if connecte();
+      allow read: if connecte();
+      allow write: if estAdmin();
     }
   }
 }

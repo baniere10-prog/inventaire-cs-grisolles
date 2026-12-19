@@ -135,3 +135,31 @@ VALIDATION, RÉSOLUTION ET PLANNING CLIQUABLE (décembre 2026)
     Champ : cle   Type : string   Valeur : le code choisi (au moins 6 caractères) → Enregistrer
  3. Communiquer ce code uniquement aux sous-officiers et officiers.
     Pour le changer : modifier la valeur du champ « cle » dans la console.
+
+LIEN ADMINISTRATEUR (décembre 2026)
+- Lien des sapeurs : l'adresse normale de l'application.
+- Lien administrateur : la même adresse suivie de ?admin  (ex. https://…/index.html?admin)
+  Il affiche l'onglet « ⚙️ Admin » et demande le CODE ADMINISTRATEUR une seule fois.
+  La base vérifie le code ; l'appareil reste ensuite administrateur (même ouvert sans ?admin).
+- Réservé aux administrateurs : ajouter / retirer des points aux listes, sauvegardes Excel/JSON,
+  recopie vers le tableau Google, liens à copier. La base refuse toute modification des listes
+  venant d'un appareil non administrateur.
+- Les sapeurs gardent : inventaires, inopinés, casernement, problèmes, planning, historique.
+
+À FAIRE UNE FOIS – CRÉER LE CODE ADMINISTRATEUR :
+ 1. Publier le nouveau firestore.rules.
+ 2. Firestore Database > Données > collection « encadrement » (déjà créée pour le code
+    encadrement) > « + Ajouter un document » : ID du document : admin
+    Champ : cle   Type : string   Valeur : le code administrateur (différent du code encadrement).
+ 3. Ouvrir le lien ?admin sur le téléphone de chaque responsable et saisir ce code.
+LIMITE : tout appareil qui a le lien peut LIRE les données (inventaires, problèmes). Le lien
+administrateur protège les MODIFICATIONS sensibles, pas la lecture.
+
+RÉSOLUTION DES PROBLÈMES : ADMINISTRATEURS UNIQUEMENT (décembre 2026)
+- Le bouton « ✔ Marquer résolu » n'apparaît que sur les appareils administrateurs
+  (activés avec le lien ?admin et le code administrateur). Il demande le nom et l'action
+  réalisée (Remplacé, Réparé, Retrouvé, Envoyé en réparation ou texte libre).
+- La base refuse toute résolution venant d'un appareil non administrateur.
+- Le « code encadrement » (document encadrement/code) n'est plus utilisé : on peut le supprimer.
+  Seul le document encadrement/admin (code administrateur) est nécessaire.
+- Republier firestore.rules.
