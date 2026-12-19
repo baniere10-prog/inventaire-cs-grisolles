@@ -191,3 +191,11 @@ CHOIX DU NOM PAR MENU DÉROULANT (décembre 2026)
 - Le nom se choisit dans une liste : l'équipe d'astreinte en premier, puis les autres équipes
   (ordre alphabétique), puis les autres noms déjà utilisés, et « ✎ Autre nom (à saisir)… ».
 - Le nom est mémorisé sur le téléphone ; « Changer » pour en choisir un autre.
+
+INVENTAIRE DÉJÀ FAIT (décembre 2026)
+- Si l'inventaire hebdomadaire de l'engin (ou de la partie du FPTSR) est déjà validé cette
+  semaine, la fiche n'affiche plus le bouton « Valider » : elle montre qui l'a fait, quand,
+  l'équipe, les anomalies et le rapport complet, et propose un inventaire inopiné si besoin.
+- Si quelqu'un valide pendant qu'un autre sapeur a la fiche ouverte, la fiche bascule
+  automatiquement sur « déjà fait ».
+- Les inventaires inopinés restent toujours possibles.
