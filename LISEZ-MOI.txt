@@ -93,3 +93,26 @@ FONCTIONNEMENT :
   contrôle…). Motif obligatoire, n° d'intervention facultatif. On peut ne contrôler que les
   sections concernées. Il n'efface pas l'inventaire hebdomadaire en cours et ne compte pas
   comme inventaire de la semaine. E-mail et tableau Google indiquent « INOPINÉ » et le motif.
+
+PLANNING DES WEEK-ENDS (décembre 2026)
+- Onglet « 📅 Planning » : matériel à vérifier chaque week-end de S51 2026 à S52 2027,
+  avec ✔ quand l'inventaire est validé. Règle reprise du tableau affiché au centre
+  (semaines 1 à 20), prolongée : VSAV + Local et pharma / FPTSR (une moitié sur deux) /
+  VLU + MPR, RMO ou ER / CCFM ×2 puis CCGC ×2 / VTU puis LOT VTU. Le cycle repart à la
+  semaine 1 chaque année.
+- Accueil : encadré « Ce week-end » ; les engins prévus passent en premier.
+- FPTSR : choix de la partie (Cabine / côté gauche, Côté droit toit et arrière, Complet),
+  présélectionnée selon le planning, d'après les fiches papier FN-011-DT.
+- « Local et pharma » : pas encore de liste dans l'application.
+
+NETTOYAGE DU CASERNEMENT (décembre 2026)
+- Onglet « 🧹 Casernement » : zone à nettoyer ce week-end (colonne Casernement du tableau),
+  validation « Nettoyage fait » avec nom, problème à signaler et remarque ; 6 prochains
+  week-ends ; liste des nettoyages faits. Une validation par semaine, ensuite verrouillée.
+- Rotation reprise du tableau (semaines 1 à 20) : Électroménager une semaine sur cinq, et les
+  autres semaines dans l'ordre Remise VSAV, Remise incendie, Vestiaires H et F – douches,
+  Couloirs – WC, Foyer, Salle de formation, Standard et salle Ops.
+- Visible aussi sur l'accueil et dans l'onglet Planning (étiquettes vertes 🧹).
+- E-mail et tableau Google : « Nettoyage casernement – zone – date ».
+- IMPORTANT : republier firestore.rules (nouvelle section « casernement ») et, si le script
+  d'envoi est installé, recoller envoi-inventaire.gs + nouvelle version du déploiement.

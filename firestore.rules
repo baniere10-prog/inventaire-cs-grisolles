@@ -30,6 +30,12 @@ service cloud.firestore {
       }
     }
 
+    // Nettoyage du casernement : un seul enregistrement par semaine, jamais modifié
+    match /casernement/{semaine} {
+      allow read, create: if connecte();
+      allow update, delete: if false;
+    }
+
     // Problèmes marqués résolus : ajout seulement.
     match /resolus/{id} {
       allow read, create: if connecte();

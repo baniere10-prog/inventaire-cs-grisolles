@@ -31,7 +31,7 @@ function doPost(e) {
       det.getRange(det.getLastRow() + 1, 1, lignes.length, 9).setValues(lignes);
     }
     if (!d.silent) {
-      var sujet = (d.type === "Inopiné" ? "Inventaire INOPINÉ " : "Inventaire ") + d.veh + (d.motif ? " (" + d.motif + ")" : "") + " – " + d.dateFr + " – " +
+      var sujet = d.type === "Casernement" ? "Nettoyage casernement – " + d.motif + " – " + d.dateFr + (d.nbad ? " – problème signalé" : "") : (d.type === "Inopiné" ? "Inventaire INOPINÉ " : "Inventaire ") + d.veh + (d.motif ? " (" + d.motif + ")" : "") + " – " + d.dateFr + " – " +
         (d.nbad ? d.nbad + " anomalie(s)" : "RAS") + (d.nunch ? " – " + d.nunch + " non contrôlé(s)" : "");
       MailApp.sendEmail(DEST, sujet, d.rapport + "\n\nTableau de suivi : " + ss.getUrl());
     }
