@@ -92,9 +92,10 @@ function fmt(t) {
   }) : "—"
 }
 
-function ents(v) {
+function ents(v, md) {
+  md = md || mode;
   var o = [],
-    a = DEF[v] || {},
+    a = (md == "appro" ? DEFX[v] : DEF[v]) || {},
     k;
   for (k in a) a[k].forEach(function(x) {
     o.push({
@@ -103,7 +104,7 @@ function ents(v) {
       l: x[1]
     })
   });
-  (cfg[v] || []).forEach(function(x, i) {
+  if (md != "appro")(cfg[v] || []).forEach(function(x, i) {
     if (typeof x == "string") o.push({
       k: "p" + ((BASE[v] || 0) + i),
       sec: "Ajouts",
@@ -118,9 +119,9 @@ function ents(v) {
   return o
 }
 
-function secs(v) {
+function secs(v, md) {
   var s = {};
-  ents(v).forEach(function(e) {
+  ents(v, md).forEach(function(e) {
     (s[e.sec] = s[e.sec] || []).push(e.l)
   });
   return s
@@ -147,11 +148,11 @@ var PARTS = {
     "FPTSR": {
       "A": {
         l: "Cabine / côté gauche",
-        s: ["Mécanique", "Contrôles mécaniques", "Documents", "Cabine avant", "Cabine arrière", "Compartiment gauche côté cabine", "Compartiment gauche centre", "Compartiment gauche arrière", "Pompe", "Ajouts"]
+        s: ["Mécanique", "Documents", "Cabine avant", "Cabine arrière", "Compartiment gauche côté cabine", "Compartiment gauche centre", "Compartiment gauche arrière", "Pompe", "Ajouts"]
       },
       "B": {
         l: "Côté droit, toit et arrière",
-        s: ["Mécanique", "Contrôles mécaniques", "Documents", "Coffre de toit", "Toit", "Compartiment droit côté cabine", "Compartiment droit centre", "Compartiment droit arrière", "Arrière du véhicule", "Fonctionnement matériel", "Pompe", "Ajouts"]
+        s: ["Mécanique", "Documents", "Coffre de toit", "Toit", "Compartiment droit côté cabine", "Compartiment droit centre", "Compartiment droit arrière", "Arrière du véhicule", "Fonctionnement matériel", "Pompe", "Ajouts"]
       }
     }
   },
@@ -170,6 +171,7 @@ function isLvl(l) {
 }
 
 function lvlFirst(E) {
+  if (mode == "appro") return E;
   return E.map(function(e) {
     return isLvl(e.l) ? Object.assign({}, e, {
       sec: LVS
@@ -234,7 +236,7 @@ function plannedOf(v, w) {
 
 function doneFor(v, w, t) {
   return AR.some(function(a) {
-    return a.veh == v && a.week == w && a.type != "inopine" && (!t || !t.p || !a.partie || a.partie == t.p)
+    return a.veh == v && a.week == w && a.type != "inopine" && a.type != "approfondi" && (!t || !t.p || !a.partie || a.partie == t.p)
   })
 }
 
@@ -258,7 +260,7 @@ var mode = "hebdo",
   MOTIFS = ["Retour d’intervention", "Matériel utilisé / remplacé", "Contrôle hiérarchique", "Autre"];
 
 function did(v) {
-  return mode == "inop" ? docId(v, "INOP") : docId(v, W)
+  return mode == "inop" ? docId(v, "INOP") : mode == "appro" ? docId(v, "APPRO") : docId(v, W)
 }
 var lastSt = "Connexion à la base commune…",
   stLvl = "",
@@ -293,7 +295,7 @@ paintSt();
 
 function tabs() {
   var n = plist().length,
-    h = '<button class="' + (view == "home" ? "on" : "") + '" data-h="garde">🏠 Ce week-end</button><button class="' + (view == "check" ? "on" : "") + '" data-h="home">🚒 Véhicules</button><button class="' + (view == "prob" ? "on" : "") + '" data-h="prob">⚠ Problèmes<span id="pbadge">' + (n ? " (" + n + ")" : "") + '</span></button><button class="' + (view == "cas" ? "on" : "") + '" data-h="cas">🧹 Casernement</button><button class="' + (view == "plan" ? "on" : "") + '" data-h="plan">📅 Planning</button><button class="' + (view == "hist" ? "on" : "") + '" data-h="hist">Historique</button>' + (isAdm || wantAdm ? '<button class="' + (view == "admin" ? "on" : "") + '" data-h="admin">⚙️ Admin</button>' : '');
+    h = '<button class="' + (view == "home" ? "on" : "") + '" data-h="garde">🏠 Ce week-end</button><button class="' + (view == "check" && mode != "appro" ? "on" : "") + '" data-h="home">🚒 Véhicules</button><button class="' + (view == "prob" ? "on" : "") + '" data-h="prob">⚠ Problèmes<span id="pbadge">' + (n ? " (" + n + ")" : "") + '</span></button><button class="' + (view == "cas" ? "on" : "") + '" data-h="cas">🧹 Casernement</button><button class="' + (view == "plan" ? "on" : "") + '" data-h="plan">📅 Planning</button><button class="' + (view == "check" && mode == "appro" ? "on" : "") + '" data-h="appro">🔧 Approfondi</button><button class="' + (view == "hist" ? "on" : "") + '" data-h="hist">Historique</button>' + (isAdm || wantAdm ? '<button class="' + (view == "admin" ? "on" : "") + '" data-h="admin">⚙️ Admin</button>' : '');
   var t = document.getElementById("tabs");
   t.innerHTML = h;
   var on = t.querySelector(".on");
@@ -329,7 +331,13 @@ function tabs() {
     } else if (b.dataset.h == "prob") {
       view = "prob";
       stopVeh()
+    } else if (b.dataset.h == "appro") {
+      view = "check";
+      mode = "appro";
+      cur = null;
+      stopVeh()
     } else {
+      if (mode == "appro") mode = "hebdo";
       view = "check";
       cur = null;
       stopVeh()
@@ -387,7 +395,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "29 · 20/12/2026",
+var APPV = "34 · 20/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];
@@ -559,14 +567,14 @@ function rt(r) {
 
 function lastArch(v, t) {
   for (var i = 0; i < AR.length; i++)
-    if (AR[i].veh == v && (!t || (t == "inopine") == (AR[i].type == "inopine"))) return AR[i];
+    if (AR[i].veh == v && (t ? (AR[i].type || "hebdo") == t : AR[i].type != "approfondi")) return AR[i];
   return null
 }
 
 function plist() {
   var out = [];
   veh().forEach(function(v) {
-    var E = ents(v),
+    var E = ents(v, "hebdo").concat(ents(v, "appro")),
       EM = {};
     E.forEach(function(x) {
       EM[x.k] = x
@@ -574,12 +582,14 @@ function plist() {
     var cw = PB[v + "|" + W] || {},
       pv = PB[v + "|" + pw] || {},
       ci = PB[v + "|INOP"] || {},
+      cx = PB[v + "|APPRO"] || {},
       la = lastArch(v),
       lt = la ? rt(la) : 0,
       seen = {};
     [
       [W, cw],
       ["INOP", ci],
+      ["APPRO", cx],
       [pw, pv]
     ].forEach(function(x) {
       var w = x[0],
@@ -592,7 +602,7 @@ function plist() {
         seen[k] = 1;
         if (r.s != "manque" && r.s != "hs") continue;
         var id = v + "_" + w + "_" + k + "_" + (ms(r.at) || 0);
-        if (RS[id] || (w != "INOP" && RS[v + "_" + w + "_" + k])) continue;
+        if (RS[id] || (w != "INOP" && w != "APPRO" && RS[v + "_" + w + "_" + k])) continue;
         var e = EM[k];
         if (!e) continue;
         out.push({
@@ -624,7 +634,8 @@ function plist() {
           l: r.l || k,
           sec: r.sec || "",
           r: r,
-          inop: A.type == "inopine"
+          inop: A.type == "inopine",
+          appro: A.type == "approfondi"
         })
       }
       if (!A.vu) break;
@@ -665,15 +676,18 @@ function startProb() {
         probChanged()
       }, function() {})
     });
-    db.doc("inv/" + docId(v, "INOP")).collection("pts").onSnapshot(function(q) {
-      var a = {};
-      q.docs.forEach(function(d) {
-        a[d.id] = d.data()
-      });
-      PBraw[v + "|INOP"] = a;
-      PB[v + "|INOP"] = fRZ(a);
-      probChanged()
-    }, function() {})
+    ["INOP", "APPRO"].forEach(function(w) {
+      if (w == "APPRO" && !DEFX[v]) return;
+      db.doc("inv/" + docId(v, w)).collection("pts").onSnapshot(function(q) {
+        var a = {};
+        q.docs.forEach(function(d) {
+          a[d.id] = d.data()
+        });
+        PBraw[v + "|" + w] = a;
+        PB[v + "|" + w] = fRZ(a);
+        probChanged()
+      }, function() {})
+    })
   });
   db.collection("casernement").onSnapshot(function(q) {
     CSall = {};
@@ -737,7 +751,7 @@ function renderProb(m) {
       lv = p.v;
       h += "<h2>" + esc(p.v) + "</h2>"
     }
-    h += '<div class="h"><b>' + esc(p.l) + '</b> <span class="tag" style="background:' + (p.r.s == "hs" ? "var(--ko)" : "var(--wa)") + '">' + (p.r.s == "hs" ? "HS" : "MANQUE") + '</span>' + (p.inop || p.w == "INOP" ? ' <span class="tag" style="background:#5b4b8a">⚡</span>' : '') + '<br><small>' + esc(p.sec) + " · semaine " + esc(p.w == "INOP" ? "inopiné en cours" : p.w.replace("-S", " – S")) + " · " + esc(p.r.by || "—") + " · " + esc(fmt(p.r.at)) + "</small>" + (p.r.n ? "<br><small>« " + esc(p.r.n) + " »</small>" : "") + (!isAdm ? '' : resOpen == p.id ? resForm(p) : '<br><button class="btn" data-id="' + esc(p.id) + '" style="padding:4px 10px;font-size:.8rem;margin-top:4px">✔ Marquer résolu</button>') + '</div>'
+    h += '<div class="h"><b>' + esc(p.l) + '</b> <span class="tag" style="background:' + (p.r.s == "hs" ? "var(--ko)" : "var(--wa)") + '">' + (p.r.s == "hs" ? "HS" : "MANQUE") + '</span>' + (p.inop || p.w == "INOP" ? ' <span class="tag" style="background:#5b4b8a">⚡</span>' : '') + (p.appro || p.w == "APPRO" ? ' <span class="tag" style="background:#2f6f73">🔧 Approfondi</span>' : '') + '<br><small>' + esc(p.sec) + " · semaine " + esc(p.w == "INOP" ? "inopiné en cours" : p.w == "APPRO" ? "contrôle approfondi en cours" : p.w.replace("-S", " – S")) + " · " + esc(p.r.by || "—") + " · " + esc(fmt(p.r.at)) + "</small>" + (p.r.n ? "<br><small>« " + esc(p.r.n) + " »</small>" : "") + (!isAdm ? '' : resOpen == p.id ? resForm(p) : '<br><button class="btn" data-id="' + esc(p.id) + '" style="padding:4px 10px;font-size:.8rem;margin-top:4px">✔ Marquer résolu</button>') + '</div>'
   });
   m.innerHTML = h + "</div>";
   nameBox("pnm");
@@ -844,11 +858,24 @@ function showPh(k) {
 }
 
 function vstat(v) {
-  var d = PB[v + "|" + (mode == "inop" ? "INOP" : W)] || {},
+  var d = PB[v + "|" + (mode == "inop" ? "INOP" : mode == "appro" ? "APPRO" : W)] || {},
     n = 0;
   for (var k in d)
     if (d[k] && d[k].s) n++;
   var pt = plannedOf(v, W);
+  if (mode == "appro") {
+    var lx = lastArch(v, "approfondi");
+    if (n) return {
+      c: 0,
+      t: "En cours " + n + "/" + flat(v).length,
+      col: "var(--wa)"
+    };
+    return {
+      c: 1,
+      t: lx ? "Dernier " + fmt(rt(lx)).split(" ")[0] : "Jamais fait",
+      col: lx ? "#2f6f73" : "#8a837c"
+    }
+  }
   if (mode == "inop") {
     var li = lastArch(v, "inopine");
     if (n) return {
@@ -927,16 +954,18 @@ function render() {
       if (VS[v].c == 2) nf++
     });
     var g = '<div class="grid">';
-    veh().slice().sort(function(a, b) {
+    (mode == "appro" ? veh().filter(function(v) {
+      return DEFX[v]
+    }) : veh()).slice().sort(function(a, b) {
       return VS[a].c - VS[b].c || veh().indexOf(a) - veh().indexOf(b)
     }).forEach(function(v) {
       var im = PH[v],
         st = VS[v];
       g += '<div class="vc" data-v="' + esc(v) + '">' + (im ? '<img src="' + im + '" alt="">' : '<div class="ph">🚒</div>') + '<span class="stt" style="background:' + st.col + '">' + esc(st.t) + '</span>' + '<b>' + esc(v) + (pc[v] ? ' <span class="tag" style="background:var(--ko)">⚠ ' + pc[v] + '</span>' : '') + '</b><small>' + esc(VD[v] || "") + '</small>' + (function(a) {
         return a ? '<small style="color:var(--ok)">✔ ' + esc(fmt(rt(a))) + ' · ' + esc(a.by || "—") + '</small>' : ''
-      })(lastArch(v, mode == "inop" ? "inopine" : "hebdo")) + '</div>'
+      })(lastArch(v, mode == "inop" ? "inopine" : mode == "appro" ? "approfondi" : "hebdo")) + '</div>'
     });
-    m.innerHTML = (flash ? '<div class="card" style="border-color:var(--ok)">' + flash + '</div>' : '') + '<div class="seg" id="mode" style="margin-bottom:10px"><button class="' + (mode == "hebdo" ? "ok on" : "") + '" data-m="hebdo">📅 Hebdomadaire</button><button class="' + (mode == "inop" ? "on" : "") + '" data-m="inop" style="' + (mode == "inop" ? "background:#5b4b8a;border-color:#5b4b8a;color:#fff" : "") + '">⚡ Inopiné</button></div>' + (mode == "inop" ? '<p><small>Retour d’intervention, matériel utilisé… : choisissez l’engin. Vous pouvez ne contrôler que les sections concernées.</small></p>' : '<p><small>Les engins prévus ce week-end apparaissent en premier. <button class="ib" data-h2="home">🏠 Ce qu’il y a à faire</button></small></p>') + g + '</div>';
+    m.innerHTML = (flash ? '<div class="card" style="border-color:var(--ok)">' + flash + '</div>' : '') + (mode == "appro" ? '<div class="card" style="border:2px solid #2f6f73"><b>🔧 Contrôles approfondis</b><br><small>Réservés aux spécialistes véhicules, à faire quand vous le souhaitez : ils ne sont pas dans le planning et ne remplacent pas l’inventaire du week-end. Vous pouvez ne remplir qu’une partie ; les anomalies vont dans « Problèmes ».</small></div>' + g + '</div>' : '<div class="seg" id="mode" style="margin-bottom:10px"><button class="' + (mode == "hebdo" ? "ok on" : "") + '" data-m="hebdo">📅 Hebdomadaire</button><button class="' + (mode == "inop" ? "on" : "") + '" data-m="inop" style="' + (mode == "inop" ? "background:#5b4b8a;border-color:#5b4b8a;color:#fff" : "") + '">⚡ Inopiné</button></div>' + (mode == "inop" ? '<p><small>Retour d’intervention, matériel utilisé… : choisissez l’engin. Vous pouvez ne contrôler que les sections concernées.</small></p>' : '<p><small>Les engins prévus ce week-end apparaissent en premier. <button class="ib" data-h2="home">🏠 Ce qu’il y a à faire</button></small></p>') + g + '</div>');
     m.onclick = function(e) {
       if (goTo(e.target.closest(".go"))) return;
       var pb2 = e.target.closest("[data-h2]");
@@ -973,7 +1002,7 @@ function render() {
   doneKey = "";
   var s = secs(cur),
     i = 0,
-    h = '<div class="card"' + (mode == "inop" ? ' style="border:2px solid #5b4b8a"' : '') + '>' + (mode == "inop" ? '<span class="tag" style="background:#5b4b8a;font-size:.85rem">⚡ INVENTAIRE INOPINÉ</span><br>' : '') + '<b style="font-size:1.1rem">' + esc(cur) + '</b> <small>' + esc(VD[cur] || "") + '</small>' + (mode == "inop" ? '<label style="margin-top:8px">Motif</label><div class="chips" id="motifs">' + MOTIFS.map(function(x) {
+    h = '<div class="card"' + (mode == "inop" ? ' style="border:2px solid #5b4b8a"' : mode == "appro" ? ' style="border:2px solid #2f6f73"' : '') + '>' + (mode == "inop" ? '<span class="tag" style="background:#5b4b8a;font-size:.85rem">⚡ INVENTAIRE INOPINÉ</span><br>' : mode == "appro" ? '<span class="tag" style="background:#2f6f73;font-size:.85rem">🔧 CONTRÔLE APPROFONDI</span><br>' : '') + '<b style="font-size:1.1rem">' + esc(cur) + '</b> <small>' + esc(VD[cur] || "") + '</small>' + (mode == "inop" ? '<label style="margin-top:8px">Motif</label><div class="chips" id="motifs">' + MOTIFS.map(function(x) {
       return '<button data-mo="' + esc(x) + '">' + esc(x) + '</button>'
     }).join("") + '</div><label style="margin-top:8px">N° d’intervention / précision (facultatif)</label><input id="inter" placeholder="Ex. : 2026-1234, feu de broussailles">' : '') + (PARTS[cur] && mode == "hebdo" ? '<label style="margin-top:8px">Partie à contrôler</label><div class="chips" id="parts">' + Object.keys(PARTS[cur]).map(function(k) {
       var on = part == k;
@@ -986,7 +1015,7 @@ function render() {
     G[sc] = []
   });
   ents(cur).forEach(function(e) {
-    if (G[e.sec])(isLvl(e.l) ? G[LVS] : G[e.sec]).push({
+    if (G[e.sec])(isLvl(e.l) && mode != "appro" ? G[LVS] : G[e.sec]).push({
       k: e.k,
       l: e.l
     })
@@ -1001,11 +1030,11 @@ function render() {
         l = e.l,
         vi = l.charAt(0) == "=",
         lb = vi ? l.slice(1) : l;
-      h += '<div class="it" data-k="' + k + '"' + (vi ? ' data-v="1"' : "") + '><div class="l">' + (/ - DATE À CONTRÔLER$/.test(lb) ? esc(lb.replace(/ - DATE À CONTRÔLER$/, "")) + ' <span class="dt">📅 Péremption</span>' : esc(lb)) + '</div><small class="who"></small>' + (vi ? "" : '<div class="seg"><button class="ok" data-s="ok">OK</button><button class="manque" data-s="manque">Manque</button><button class="hs" data-s="hs">HS</button>' + (/pression des pneumatiques/i.test(lb) ? '<button class="ok fm" data-s="ok" data-n="Fait au manomètre">Fait mano</button>' : '') + '</div>') + '<div class="note' + (vi ? " show" : "") + '"><input' + (vi ? ' inputmode="decimal" placeholder="Valeur relevée"' : ' placeholder="Précisez (quantité, panne…)"') + '></div></div>'
+      h += '<div class="it" data-k="' + k + '"' + (vi ? ' data-v="1"' : "") + '><div class="l">' + (/ - DATE À CONTRÔLER$/.test(lb) ? esc(lb.replace(/ - DATE À CONTRÔLER$/, "")) + ' <span class="dt">📅 Péremption</span>' : esc(lb)) + '</div><small class="who"></small>' + (vi ? "" : '<div class="seg"><button class="ok" data-s="ok">OK</button><button class="manque" data-s="manque">Manque</button><button class="hs" data-s="hs">HS</button>' + '</div>') + '<div class="note' + (vi ? " show" : "") + '"><input' + (vi ? ' inputmode="decimal" placeholder="Valeur relevée"' : ' placeholder="Précisez (quantité, panne…)"') + '></div></div>'
     });
     h += '</details>'
   });
-  h += (isAdm ? '<h2>Ajouter un point (pour tous) · admin</h2><div class="row"><input id="add" placeholder="Ex. : Lot brûlés"><button class="btn" id="addb" style="flex:0 0 auto">Ajouter</button></div>' : '') + '</div><div class="card"><label>Remarque générale</label><textarea id="gn" rows="2"></textarea></div><div id="foot"><div class="in"><div id="msg"></div><div class="bar" style="margin:0 0 8px"><i id="pb"></i></div><div class="row"><small id="pt" style="flex:1"></small><button class="btn pri" id="cp" style="flex:0 0 auto;font-weight:600">Valider l’inventaire</button></div></div></div>';
+  h += (isAdm && mode != "appro" ? '<h2>Ajouter un point (pour tous) · admin</h2><div class="row"><input id="add" placeholder="Ex. : Lot brûlés"><button class="btn" id="addb" style="flex:0 0 auto">Ajouter</button></div>' : '') + '</div><div class="card"><label>Remarque générale</label><textarea id="gn" rows="2"></textarea></div><div id="foot"><div class="in"><div id="msg"></div><div class="bar" style="margin:0 0 8px"><i id="pb"></i></div><div class="row"><small id="pt" style="flex:1"></small><button class="btn pri" id="cp" style="flex:0 0 auto;font-weight:600">Valider l’inventaire</button></div></div></div>';
   m.innerHTML = h;
   var P = "inv/" + did(cur) + "/pts/";
   nameBox("nm");
@@ -1204,9 +1233,14 @@ function deb(k, fn) {
 function others() {
   var me = by.trim().toLowerCase(),
     o = {},
-    now = Date.now();
+    now = Date.now(),
+    SC = {};
+  ents(cur).forEach(function(e) {
+    SC[e.k] = e.sec
+  });
   for (var k in items) {
     var r = items[k];
+    if (part && SC[k] && !inScope(SC[k])) continue;
     if (r && r.by && r.by.trim().toLowerCase() != me && now - (ms(r.at) || 0) < 20 * 60000) o[r.by] = 1
   }
   return Object.keys(o)
@@ -1301,7 +1335,31 @@ function paintMeta() {
   if (v) v.innerHTML = meta.at ? '<small>✔ Validé par ' + esc(meta.by || "—") + " le " + esc(new Date(ms(meta.at)).toLocaleString("fr-FR")) + "</small>" : ""
 }
 
+function partic(E, its) {
+  var c = {};
+  E.forEach(function(e) {
+    var r = its[e.k];
+    if (r && r.s && r.by) c[r.by] = (c[r.by] || 0) + 1
+  });
+  return Object.keys(c).sort(function(a, b) {
+    return c[b] - c[a]
+  }).map(function(n) {
+    return n + " (" + c[n] + " pt" + (c[n] > 1 ? "s" : "") + ")"
+  })
+}
+
 function report(v, w, its, mt) {
+  var md = mt.type == "approfondi" ? "appro" : "hebdo",
+    m0 = mode;
+  mode = md;
+  try {
+    return report0(v, w, its, mt)
+  } finally {
+    mode = m0
+  }
+}
+
+function report0(v, w, its, mt) {
   var E = ents(v).filter(function(e) {
       return inScope(e.sec, v, mt.partie || null)
     }),
@@ -1311,7 +1369,7 @@ function report(v, w, its, mt) {
   });
   E = lvlFirst(E);
   var io = mt.type == "inopine",
-    o = "INVENTAIRE " + (io ? "INOPINÉ " : "") + v + (mt.partie && PARTS[v] ? " – " + PARTS[v][mt.partie].l : "") + " – CS Grisolles – " + w + (io ? "\nMotif : " + (mt.motif || "—") + (mt.inter ? " – " + mt.inter : "") : "") + (mt.equipe ? "\nÉquipe d’astreinte : " + teamLbl(mt.equipe) : "") + "\nContrôleur : " + (mt.by || "—") + "\nDate : " + (mt.at ? new Date(ms(mt.at)).toLocaleString("fr-FR") : "—") + "\n",
+    o = (mt.type == "approfondi" ? "CONTRÔLE APPROFONDI " : "INVENTAIRE " + (io ? "INOPINÉ " : "")) + v + (mt.partie && PARTS[v] ? " – " + PARTS[v][mt.partie].l : "") + " – CS Grisolles – " + w + (io ? "\nMotif : " + (mt.motif || "—") + (mt.inter ? " – " + mt.inter : "") : "") + (mt.equipe ? "\nÉquipe d’astreinte : " + teamLbl(mt.equipe) : "") + "\nValidé par : " + (mt.by || "—") + "\nDate : " + (mt.at ? new Date(ms(mt.at)).toLocaleString("fr-FR") : "—") + "\n",
     bad = "",
     un = "",
     det = "",
@@ -1320,8 +1378,10 @@ function report(v, w, its, mt) {
     var r = its[e.k],
       lb = e.l.replace(/^=/, "");
     if (!r || !r.s) un += "  • " + lb + " (" + e.sec + ")\n";
-    else if (r.s != "ok") bad += "  • " + lb + " (" + e.sec + ") : " + (r.s == "hs" ? "HS" : "MANQUE") + (r.n ? " – " + r.n : "") + "\n"
+    else if (r.s != "ok") bad += "  • " + lb + " (" + e.sec + ") : " + (r.s == "hs" ? "HS" : "MANQUE") + (r.n ? " – " + r.n : "") + (r.by ? " [" + r.by + "]" : "") + "\n"
   });
+  var pp = partic(E, its);
+  if (pp.length) o += "Participants : " + pp.join(", ") + "\n";
   o += "\nAnomalies :\n" + (bad || "  Aucune\n");
   if (un) o += "\nNon contrôlés :\n" + un;
   if (mt.general) o += "\nRemarque : " + mt.general + "\n";
@@ -1402,11 +1462,13 @@ function valider() {
     lbl = function(e) {
       return esc(e.l.replace(/^=/, ""))
     };
-  var h = '<div class="sh" role="dialog" aria-modal="true"><h2>Valider l’inventaire ?</h2><div><b>' + esc(v) + '</b>' + (part && PARTS[v] ? ' · ' + esc(PARTS[v][part].l) : '') + (mode == "inop" ? ' · <span style="color:#5b4b8a;font-weight:700">⚡ Inopiné</span> – ' + esc(meta.motif || "") + (meta.inter ? ' – ' + esc(meta.inter) : '') : ' · semaine ' + esc(W.split("-S")[1])) + '<br><small>Contrôleur : <b>' + esc(by) + '</b></small></div>';
+  var h = '<div class="sh" role="dialog" aria-modal="true"><h2>' + (mode == "appro" ? "Valider le contrôle ?" : "Valider l’inventaire ?") + '</h2><div><b>' + esc(v) + '</b>' + (part && PARTS[v] ? ' · ' + esc(PARTS[v][part].l) : '') + (mode == "inop" ? ' · <span style="color:#5b4b8a;font-weight:700">⚡ Inopiné</span> – ' + esc(meta.motif || "") + (meta.inter ? ' – ' + esc(meta.inter) : '') : mode == "appro" ? ' · <span style="color:#2f6f73;font-weight:700">🔧 Contrôle approfondi</span>' : ' · semaine ' + esc(W.split("-S")[1])) + '<br><small>Validé par : <b>' + esc(by) + '</b></small>' + (function(pp) {
+    return pp.length ? '<br><small>Participants : ' + esc(pp.join(", ")) + '</small>' : ''
+  })(partic(E, items)) + '</div>';
   h += '<div class="k"><span style="background:var(--ok)">✔ ' + nok + ' OK</span><span style="background:' + (nb ? "var(--ko)" : "#8a837c") + '">⚠ ' + nb + ' anomalie' + (nb > 1 ? "s" : "") + '</span><span style="background:' + (nc ? (mode == "inop" ? "#8a837c" : "var(--wa)") : "#8a837c") + '">○ ' + nc + ' non contrôlé' + (nc > 1 ? "s" : "") + '</span></div>';
-  if (on.length) h += '<div class="wa">👥 <b>' + esc(on.join(", ")) + '</b> a saisi des points sur cet engin il y a moins de 20 min. Vérifiez que c’est terminé : valider vide la fiche pour tout le monde.</div>';
+  if (on.length) h += '<div class="wa">👥 <b>' + esc(on.join(", ")) + '</b> a saisi des points sur cet engin il y a moins de 20 min. '+(part?'Valider vide uniquement les points propres à votre partie ; les sections communes (niveaux, mécanique, documents, pompe) restent pour la suite.':'Vérifiez que c’est terminé : valider vide la fiche pour tout le monde.')+'</div>';
   if (nc && mode != "inop") h += '<div class="wa">○ ' + nc + ' point' + (nc > 1 ? "s" : "") + ' n’' + (nc > 1 ? "ont" : "a") + ' pas été contrôlé' + (nc > 1 ? "s" : "") + '. ' + (nc > 1 ? "Ils seront notés" : "Il sera noté") + ' « non contrôlé » dans le rapport.</div>';
-  if (nc && mode == "inop") h += '<div class="wa">Contrôle partiel : ' + (nok + nb) + ' / ' + E.length + ' points vus. Les autres ne sont pas comptés comme anomalies.</div>';
+  if (nc && mode != "hebdo") h += '<div class="wa">Contrôle partiel : ' + (nok + nb) + ' / ' + E.length + ' points vus. Les autres ne sont pas comptés comme anomalies.</div>';
   if (sansP) h += '<div class="wa">✎ ' + sansP + ' anomalie' + (sansP > 1 ? "s" : "") + ' sans précision. Vous pouvez revenir ajouter la quantité ou la panne.</div>';
   if (nb) {
     h += '<b style="color:var(--ko)">Anomalies</b><ul>';
@@ -1467,7 +1529,7 @@ function commitVal(v, E, nb, nc, full, anom) {
       nbad: nb,
       nunch: nc,
       general: meta.brouillon || "",
-      type: mode == "inop" ? "inopine" : "hebdo"
+      type: mode == "inop" ? "inopine" : mode == "appro" ? "approfondi" : "hebdo"
     };
   if (part) mt.partie = part;
   var eq0 = teamNow();
@@ -1494,10 +1556,28 @@ function commitVal(v, E, nb, nc, full, anom) {
     items: full
   });
 
-  Object.keys(items).forEach(function(k) {
-    b.delete(db.doc("inv/" + did(v) + "/pts/" + k))
+  // only the points of what was validated are cleared: with the FPTSR split in two parts,
+  // a colleague working on the other part keeps his entries
+  // sections shared by both parts (mechanics, documents, pump) stay for the colleague
+  var KS = {},
+    OS = [];
+  if (part && PARTS[v]) Object.keys(PARTS[v]).forEach(function(p) {
+    if (p != part) OS = OS.concat(PARTS[v][p].s)
   });
-  b.set(db.doc("inv/" + did(v)), {
+  var RS0 = {};
+  ents(v).forEach(function(e) {
+    RS0[e.k] = e.sec
+  });
+  E.forEach(function(e) {
+    if (OS.indexOf(RS0[e.k] || e.sec) < 0) KS[e.k] = 1
+  });
+  Object.keys(items).forEach(function(k) {
+    if (!part || KS[k]) b.delete(db.doc("inv/" + did(v) + "/pts/" + k))
+  });
+  b.set(db.doc("inv/" + did(v)), part ? {
+    veh: v,
+    week: W
+  } : {
     veh: v,
     week: W,
     brouillon: "",
@@ -1516,7 +1596,7 @@ function commitVal(v, E, nb, nc, full, anom) {
   try {
     navigator.clipboard.writeText(mt.rapport).catch(function() {})
   } catch (e) {}
-  flash = "✔ Inventaire " + (mode == "inop" ? "inopiné " : "") + "<b>" + esc(v) + "</b> validé et archivé (" + (nb ? nb + " anomalie(s)" : "RAS") + (nc ? (mode == "inop" ? ", " + (E.length - nc) + "/" + E.length + " points contrôlés" : ", " + nc + " non contrôlé(s)") : "") + "). Rapport copié, consultable dans Historique." + (mailed ? "<br><small>📧 Copie par e-mail à " + esc(window.ENVOI_DEST || "l’adresse du centre") + " et au tableau Google.</small>" : "") + (navigator.onLine === false ? "<br><small>Hors réseau : il sera envoyé au retour de la connexion.</small>" : "");
+  flash = (mode == "appro" ? "✔ Contrôle approfondi " : "✔ Inventaire " + (mode == "inop" ? "inopiné " : "")) + "<b>" + esc(v) + "</b> validé et archivé (" + (nb ? nb + " anomalie(s)" : "RAS") + (nc ? (mode != "hebdo" ? ", " + (E.length - nc) + "/" + E.length + " points contrôlés" : ", " + nc + " non contrôlé(s)") : "") + "). Rapport copié, consultable dans Historique." + (mailed ? "<br><small>📧 Copie par e-mail à " + esc(window.ENVOI_DEST || "l’adresse du centre") + " et au tableau Google.</small>" : "") + (navigator.onLine === false ? "<br><small>Hors réseau : il sera envoyé au retour de la connexion.</small>" : "");
   stopVeh();
   cur = null;
   items = {};
@@ -1549,7 +1629,7 @@ function etat(x) {
 }
 
 function ordKeys(v, its) {
-  var o = ents(v).map(function(e) {
+  var o = ents(v, "hebdo").concat(ents(v, "appro")).map(function(e) {
       return e.k
     }),
     K = Object.keys(its);
@@ -1587,7 +1667,7 @@ function payload(a, silent) {
     rapport: a.rapport || "",
     rows: rows,
     silent: !!silent,
-    type: a.type == "inopine" ? "Inopiné" : "Hebdomadaire",
+    type: a.type == "inopine" ? "Inopiné" : a.type == "approfondi" ? "Approfondi" : "Hebdomadaire",
     motif: [a.partie && PARTS[a.veh] ? PARTS[a.veh][a.partie].l : "", a.motif, a.inter].filter(Boolean).join(" – ")
   }
 }
@@ -1724,7 +1804,7 @@ function backup(kind, b) {
         ["Date validation", "Semaine", "Engin", "Validé par", "Section", "Point", "État", "Précision", "Saisi par", "Type", "Motif"]
       ];
       var TY = function(a) {
-        return [a.type == "inopine" ? "Inopiné" : "Hebdomadaire", [a.partie && PARTS[a.veh] ? PARTS[a.veh][a.partie].l : "", a.motif, a.inter].filter(Boolean).join(" – ")]
+        return [a.type == "inopine" ? "Inopiné" : a.type == "approfondi" ? "Approfondi" : "Hebdomadaire", [a.partie && PARTS[a.veh] ? PARTS[a.veh][a.partie].l : "", a.motif, a.inter].filter(Boolean).join(" – ")]
       };
       A.forEach(function(a) {
         var d = new Date(rt(a)).toLocaleString("fr-FR");
@@ -2136,7 +2216,7 @@ function renderDone(m, a) {
 function archFor(v, w, t) {
   for (var i = 0; i < AR.length; i++) {
     var a = AR[i];
-    if (a.veh == v && a.week == w && a.type != "inopine" && (!t || (t.p ? (!a.partie || a.partie == t.p) : (!PARTS[v] || !a.partie)))) return a
+    if (a.veh == v && a.week == w && a.type != "inopine" && a.type != "approfondi" && (!t || (t.p ? (!a.partie || a.partie == t.p) : (!PARTS[v] || !a.partie)))) return a
   }
   return null
 }
@@ -2283,7 +2363,7 @@ function renderHist(m) {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit"
-    })) + '</b> <small>S' + esc(String(r.week).split("-S")[1] || "") + '</small> ' + (r.type == "inopine" ? '<span class="tag" style="background:#5b4b8a">⚡ Inopiné</span> ' : '') + '<span class="tag" style="background:' + (r.nbad ? "var(--ko)" : "var(--ok)") + '">' + (r.nbad ? r.nbad + " anomalie(s)" : "RAS") + "</span>" + (r.nunch ? (r.type == "inopine" ? ' <span class="tag" style="background:var(--mu)">contrôle partiel</span>' : ' <span class="tag" style="background:var(--wa)">' + r.nunch + " non contrôlé(s)</span>") : "") + "<br><small>" + esc(r.by || "—") + (r.motif ? " · " + esc(r.motif) + (r.inter ? " – " + esc(r.inter) : "") : "") + (r.partie && PARTS[r.veh] ? " · " + esc(PARTS[r.veh][r.partie].l) : "") + '</small><br><button class="btn" data-i="' + i + '" data-a="v" style="padding:4px 10px;font-size:.8rem">Voir le détail</button> <button class="btn" data-i="' + i + '" data-a="c" style="padding:4px 10px;font-size:.8rem">Copier</button><pre hidden></pre></div>'
+    })) + '</b> <small>S' + esc(String(r.week).split("-S")[1] || "") + '</small> ' + (r.type == "inopine" ? '<span class="tag" style="background:#5b4b8a">⚡ Inopiné</span> ' : '') + (r.type == "approfondi" ? '<span class="tag" style="background:#2f6f73">🔧 Approfondi</span> ' : '') + '<span class="tag" style="background:' + (r.nbad ? "var(--ko)" : "var(--ok)") + '">' + (r.nbad ? r.nbad + " anomalie(s)" : "RAS") + "</span>" + (r.nunch ? (r.type == "inopine" || r.type == "approfondi" ? ' <span class="tag" style="background:var(--mu)">contrôle partiel</span>' : ' <span class="tag" style="background:var(--wa)">' + r.nunch + " non contrôlé(s)</span>") : "") + "<br><small>" + esc(r.by || "—") + (r.motif ? " · " + esc(r.motif) + (r.inter ? " – " + esc(r.inter) : "") : "") + (r.partie && PARTS[r.veh] ? " · " + esc(PARTS[r.veh][r.partie].l) : "") + '</small><br><button class="btn" data-i="' + i + '" data-a="v" style="padding:4px 10px;font-size:.8rem">Voir le détail</button> <button class="btn" data-i="' + i + '" data-a="c" style="padding:4px 10px;font-size:.8rem">Copier</button><pre hidden></pre></div>'
   });
   m.innerHTML = h + "</div>";
   m.onclick = function(e) {

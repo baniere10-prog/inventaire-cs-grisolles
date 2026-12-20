@@ -237,36 +237,52 @@ NUMÉRO DE VERSION
   Après une mise en ligne, fermer complètement l'application et la rouvrir : le numéro doit
   correspondre à la dernière version.
 
-CONTRÔLES MÉCANIQUES (décembre 2026, d'après le cahier « Inventaire véhicule du CIS – Mécanique »)
-- Nouvelle section « Contrôles mécaniques » affichée après « Mécanique » sur VSAV, VLU, VTU,
-  FPTSR (dans les deux parties), CCFM, CCGC, MPR et RMO.
-- Tous les véhicules à moteur : date de vidange, propreté extérieur/intérieur, direction,
-  fuites ou taches.
-- VLU et VTU : pression des pneus, niveaux (refroidissement, lave-glace, frein, huile,
-  assistance de direction).
-- FPTSR et CCGC : « Niveau de liquide de frein » remplacé par « Pression d'air » (freins à air).
-- CCFM : freins, assistance de direction, huile, blocages boîte de transfert / ponts et petite
-  vitesse (si code 2), direction/ponts/suspension, silentblocs, sièges, avertisseur ; nouvelle
-  section « Pompe » (essai, vannes, auto-protection).
-- MPR : batterie et démarrage, huile, carburant. RMO : niveau d'émulseur.
-- Pression des pneus : 4e bouton « Fait mano » (= OK, regonflé au manomètre, noté dans le rapport).
-- Sur chaque engin à moteur, tous les NIVEAUX sont regroupés en tête de fiche, dans la section
-  « Niveaux – avant de démarrer » (à contrôler moteur arrêté), puis Mécanique, etc. Même ordre
-  dans le récapitulatif et le rapport. (Niveaux tonne à eau et émulseur restent dans « Pompe ».)
+CONTRÔLES MÉCANIQUES : RETIRÉS EN VERSION 31
+- Les points tirés du cahier « Mécanique » (silentblocs, lames, boîte de transfert, ponts,
+  3 freins, huile, assistance de direction, etc.) ont été retirés : les fiches redeviennent
+  celles des fichiers d'inventaire d'origine, faisables par tout le monde. Bouton « Fait mano »
+  retiré. FPTSR et CCGC : pas de niveau de liquide de frein (freins à air).
+- Conservés car demandés : contrôle technique + assurance (véhicules), et sur le VSAV
+  « Pneus, freins et documents ». Les niveaux restent groupés en tête de fiche.
 
 VERSION 29 – RESTRUCTURATION (décembre 2026)
 Rien ne change pour les sapeurs. Sous le capot :
 - Chaque point a un IDENTIFIANT FIXE (p0, p1…, puis n1, n2… pour les futurs ajouts). Les
   saisies déjà enregistrées restent valables. On peut désormais réordonner ou renommer les
   points sans rien décaler.
-- Page 10 fois plus légère : les photos sont dans le dossier img/ et ne se chargent que si besoin.
+- (Version 34 : les photos sont de nouveau intégrées, voir plus bas.)
 - Code découpé en fichiers lisibles :
     index.html (page) · style.css (apparence) · app.js (fonctionnement)
     data.js (listes de matériel, descriptions, photos) · install.js (aide à l'installation)
-    config.js (Firebase + e-mail) · sw.js (hors ligne) · img/ (photos)
-- MISE EN LIGNE : envoyer TOUS les fichiers ET le dossier img/ (sinon l'appli ne démarre pas
-  hors ligne). Ne pas oublier de remettre l'adresse /exec dans config.js si elle y était.
+    config.js (Firebase + e-mail) · sw.js (hors ligne)
+- MISE EN LIGNE : envoyer TOUS les fichiers. Ne pas oublier de remettre l'adresse /exec dans config.js si elle y était.
 - Modifier une liste : data.js. Chaque point = ["identifiant","libellé"]. Ne jamais changer ni
   réutiliser un identifiant ; un nouveau point prend un identifiant neuf (n1, n2, …).
 - Correction au passage : retirer un point ajouté par l'administrateur ne décale plus les
   autres points ajoutés.
+
+TRAVAILLER À PLUSIEURS (version 30)
+- Plusieurs sapeurs peuvent remplir la même fiche en même temps, chacun sur son téléphone :
+  les coches apparaissent chez tous en quelques secondes, avec le nom de qui a saisi.
+- FPTSR : deux sapeurs peuvent faire chacun une partie. Valider une partie ne vide que les
+  points propres à cette partie ; les sections communes (niveaux, mécanique, documents,
+  pompe) restent remplies pour l'autre.
+- Chaque point peut être fait par une personne différente, sur tous les engins : le nom
+  s'affiche sous le point, l'anomalie indique qui l'a relevée, et le récapitulatif comme le
+  rapport donnent la liste des participants (ex. « GANO (19 pts), FLOCH (12 pts) ») en plus de
+  la personne qui valide.
+
+ONGLET « 🔧 APPROFONDI » (VERSION 33)
+- Les contrôles mécaniques poussés (cahier « Mécanique ») sont dans un onglet à part, pour les
+  spécialistes véhicules : VSAV, VLU, VTU, FPTSR, CCFM (avec l'essai de pompe), CCGC, MPR, RMO.
+- Hors planning, à faire quand on veut ; on peut n'en remplir qu'une partie et être plusieurs.
+- Ne compte pas comme l'inventaire du week-end. Les anomalies vont dans « Problèmes » (étiquette
+  🔧), l'archive et l'e-mail portent le type « Approfondi ». Chaque engin affiche la date du dernier.
+- La liste des points est dans data.js, rubrique DEFX (identifiants d'origine conservés).
+
+PHOTOS (VERSION 34)
+- Comme au début, les 14 photos (engins + sac 2 en 1) sont intégrées dans data.js : elles
+  s'affichent dès l'ouverture, même hors réseau, sans dossier img/ à envoyer. Le premier
+  chargement est un peu plus lourd (environ 1 Mo), ensuite tout est gardé sur le téléphone.
+- Pour changer une photo, il faut la convertir et la remplacer dans data.js (rubrique PH).
+
