@@ -231,3 +231,22 @@ DÉSINFECTION VSAV ET DATES DE PÉREMPTION (décembre 2026)
   d'aspiration, bandelettes et autopiqueurs glycémie, NaCl, glucose 30 %, gel hydroalcoolique,
   compresses brûlures, champs stériles, coussins compressifs, pansements stériles, compresses
   stériles, Dakin, Opsite/Tegaderm, BAVU et filtre). Produit périmé : HS + date en précision.
+
+NUMÉRO DE VERSION
+- Le numéro de version est affiché en bas de la page « Ce week-end » (et dans l'onglet Admin).
+  Après une mise en ligne, fermer complètement l'application et la rouvrir : le numéro doit
+  correspondre à la dernière version.
+
+CONTRÔLES MÉCANIQUES (décembre 2026, d'après le cahier « Inventaire véhicule du CIS – Mécanique »)
+- Nouvelle section « Contrôles mécaniques » affichée après « Mécanique » sur VSAV, VLU, VTU,
+  FPTSR (dans les deux parties), CCFM, CCGC, MPR et RMO.
+- Tous les véhicules à moteur : date de vidange, propreté extérieur/intérieur, direction,
+  fuites ou taches.
+- VLU et VTU : pression des pneus, niveaux (refroidissement, lave-glace, frein, huile,
+  assistance de direction).
+- FPTSR et CCGC : « Niveau de liquide de frein » remplacé par « Pression d'air » (freins à air).
+- CCFM : freins, assistance de direction, huile, blocages boîte de transfert / ponts et petite
+  vitesse (si code 2), direction/ponts/suspension, silentblocs, sièges, avertisseur ; nouvelle
+  section « Pompe » (essai, vannes, auto-protection).
+- MPR : batterie et démarrage, huile, carburant. RMO : niveau d'émulseur.
+- Pression des pneus : 4e bouton « Fait mano » (= OK, regonflé au manomètre, noté dans le rapport).
