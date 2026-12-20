@@ -253,3 +253,20 @@ CONTRÔLES MÉCANIQUES (décembre 2026, d'après le cahier « Inventaire véhicu
 - Sur chaque engin à moteur, tous les NIVEAUX sont regroupés en tête de fiche, dans la section
   « Niveaux – avant de démarrer » (à contrôler moteur arrêté), puis Mécanique, etc. Même ordre
   dans le récapitulatif et le rapport. (Niveaux tonne à eau et émulseur restent dans « Pompe ».)
+
+VERSION 29 – RESTRUCTURATION (décembre 2026)
+Rien ne change pour les sapeurs. Sous le capot :
+- Chaque point a un IDENTIFIANT FIXE (p0, p1…, puis n1, n2… pour les futurs ajouts). Les
+  saisies déjà enregistrées restent valables. On peut désormais réordonner ou renommer les
+  points sans rien décaler.
+- Page 10 fois plus légère : les photos sont dans le dossier img/ et ne se chargent que si besoin.
+- Code découpé en fichiers lisibles :
+    index.html (page) · style.css (apparence) · app.js (fonctionnement)
+    data.js (listes de matériel, descriptions, photos) · install.js (aide à l'installation)
+    config.js (Firebase + e-mail) · sw.js (hors ligne) · img/ (photos)
+- MISE EN LIGNE : envoyer TOUS les fichiers ET le dossier img/ (sinon l'appli ne démarre pas
+  hors ligne). Ne pas oublier de remettre l'adresse /exec dans config.js si elle y était.
+- Modifier une liste : data.js. Chaque point = ["identifiant","libellé"]. Ne jamais changer ni
+  réutiliser un identifiant ; un nouveau point prend un identifiant neuf (n1, n2, …).
+- Correction au passage : retirer un point ajouté par l'administrateur ne décale plus les
+  autres points ajoutés.
