@@ -209,8 +209,8 @@ VSAV : NIVEAUX, PNEUS, FREINS ET DOCUMENTS (décembre 2026)
   en cours de validité, assurance en cours de validité (attestation à bord).
 - Carburant et AdBlue restent dans « Mécanique ». Les points existants ne bougent pas
   (les inventaires en cours ne sont pas décalés).
-- Section « Documents » (affichée après « Mécanique ») : contrôle technique + assurance sur
-  VLU, VTU, FPTSR (dans chacune des deux parties), CCFM, CCGC. Rien d’ajouté sur les remorques.
+- (Version 35 : contrôle technique et assurance sont passés dans l'onglet « 🔧 Approfondi ».
+  La section du VSAV s'appelle maintenant « Pneus et freins ».)
 
 REPARTIR DE ZÉRO (supprimer les essais)
 - La liste des noms ne propose plus les « noms déjà utilisés » : seulement les équipes, le chef
@@ -242,8 +242,8 @@ CONTRÔLES MÉCANIQUES : RETIRÉS EN VERSION 31
   3 freins, huile, assistance de direction, etc.) ont été retirés : les fiches redeviennent
   celles des fichiers d'inventaire d'origine, faisables par tout le monde. Bouton « Fait mano »
   retiré. FPTSR et CCGC : pas de niveau de liquide de frein (freins à air).
-- Conservés car demandés : contrôle technique + assurance (véhicules), et sur le VSAV
-  « Pneus, freins et documents ». Les niveaux restent groupés en tête de fiche.
+- Conservés sur la fiche du week-end : sur le VSAV « Pneus et freins ». Les niveaux restent
+  groupés en tête de fiche. (Contrôle technique et assurance : onglet « 🔧 Approfondi ».)
 
 VERSION 29 – RESTRUCTURATION (décembre 2026)
 Rien ne change pour les sapeurs. Sous le capot :
@@ -251,12 +251,8 @@ Rien ne change pour les sapeurs. Sous le capot :
   saisies déjà enregistrées restent valables. On peut désormais réordonner ou renommer les
   points sans rien décaler.
 - (Version 34 : les photos sont de nouveau intégrées, voir plus bas.)
-- Code découpé en fichiers lisibles :
-    index.html (page) · style.css (apparence) · app.js (fonctionnement)
-    data.js (listes de matériel, descriptions, photos) · install.js (aide à l'installation)
-    config.js (Firebase + e-mail) · sw.js (hors ligne)
-- MISE EN LIGNE : envoyer TOUS les fichiers. Ne pas oublier de remettre l'adresse /exec dans config.js si elle y était.
-- Modifier une liste : data.js. Chaque point = ["identifiant","libellé"]. Ne jamais changer ni
+- (Version 35 : retour à un fichier unique index.html, voir plus bas.)
+- Modifier une liste : dans index.html, rubrique « var DEF= ». Chaque point = ["identifiant","libellé"]. Ne jamais changer ni
   réutiliser un identifiant ; un nouveau point prend un identifiant neuf (n1, n2, …).
 - Correction au passage : retirer un point ajouté par l'administrateur ne décale plus les
   autres points ajoutés.
@@ -278,11 +274,23 @@ ONGLET « 🔧 APPROFONDI » (VERSION 33)
 - Hors planning, à faire quand on veut ; on peut n'en remplir qu'une partie et être plusieurs.
 - Ne compte pas comme l'inventaire du week-end. Les anomalies vont dans « Problèmes » (étiquette
   🔧), l'archive et l'e-mail portent le type « Approfondi ». Chaque engin affiche la date du dernier.
-- La liste des points est dans data.js, rubrique DEFX (identifiants d'origine conservés).
+- La liste des points est dans index.html, rubrique « var DEFX= » (identifiants d'origine conservés).
 
 PHOTOS (VERSION 34)
-- Comme au début, les 14 photos (engins + sac 2 en 1) sont intégrées dans data.js : elles
+- Comme au début, les 14 photos (engins + sac 2 en 1) sont intégrées dans index.html : elles
   s'affichent dès l'ouverture, même hors réseau, sans dossier img/ à envoyer. Le premier
   chargement est un peu plus lourd (environ 1 Mo), ensuite tout est gardé sur le téléphone.
-- Pour changer une photo, il faut la convertir et la remplacer dans data.js (rubrique PH).
+- Pour changer une photo, il faut la convertir et la remplacer dans index.html (rubrique « var PH= »).
+
+VERSION 35 – UN SEUL FICHIER, COMME AU DÉBUT
+- Tout est de nouveau dans index.html (page, apparence, listes, photos, fonctionnement) :
+  impossible d'avoir des photos manquantes à cause d'un fichier oublié ou ancien.
+- Fichiers à mettre en ligne : index.html · config.js · sw.js · manifest.webmanifest ·
+  icon-192.png · icon-512.png · apple-touch-icon.png. Remettre l'adresse /exec dans config.js
+  si elle y était.
+- Les anciens fichiers app.js, data.js, style.css, install.js et le dossier img/ ne servent
+  plus : on peut les supprimer du site (les laisser ne gêne pas).
+- Contrôle technique et assurance : dans l'onglet « 🔧 Approfondi » (section « Documents »,
+  en tête de fiche) pour VSAV, VLU, VTU, FPTSR, CCFM, CCGC. Plus sur la fiche du week-end.
+- En cas de photo illisible, l'appli affiche 🚒 au lieu d'un cadre vide.
 
