@@ -145,7 +145,7 @@ var DEF={
 "Sac 2 en 1 – Pochette verte (pansement)":["2 Couvertures de survie", "2 Écharpes triangulaires jetables", "2 Bandes extensibles coton 10 cm", "2 Bandes extensibles coton 15 cm", "2 Bandes extensibles coton 5 cm", "5 Compresses stériles (sachet/5) - DATE À CONTRÔLER", "1 Dakin 60 ml - DATE À CONTRÔLER", "1 Rasoir jetable", "1 Ciseaux universels Jesco", "3 Dosettes NaCl (rinçage / nettoyage) - DATE À CONTRÔLER", "2 Pansements Opsite / Tegaderm imperméables - DATE À CONTRÔLER", "2 Sparadraps"],
 "Sac 2 en 1 – Poche bleue (ventilation adulte)":["1 BAVU UU adulte (plié, ensaché) et ses 2 masques - DATE À CONTRÔLER", "1 Filtre antibactérien UU - DATE À CONTRÔLER", "1 Canule de Guedel n° 2", "1 Canule de Guedel n° 3", "1 Canule de Guedel n° 4"],
 "Sac 2 en 1 – Poche jaune (réanimation pédiatrique)":["1 BAVU usage unique enfant + masques - DATE À CONTRÔLER", "1 Canule de Guedel n° 0", "1 Canule de Guedel n° 1"],
-"Niveaux, pneus, freins et documents":["Niveau de liquide de refroidissement", "Niveau de liquide de frein", "Niveau de lave-glace", "État et pression des pneumatiques", "Essai des freins", "Contrôle technique en cours de validité", "Assurance en cours de validité (attestation à bord)"],
+"Pneus, freins et documents":["Niveau de liquide de refroidissement", "Niveau de liquide de frein", "Niveau de lave-glace", "État et pression des pneumatiques", "Essai des freins", "Contrôle technique en cours de validité", "Assurance en cours de validité (attestation à bord)"],
 "Contrôles mécaniques":["Date de vidange à jour (voir étiquette)", "État de propreté extérieur et intérieur", "Contrôle de la direction", "Fuites ou taches"]},
 "VLU":{
 "Mécanique":["Gyrophare", "Deux tons", "Feux de position", "Feux de croisement", "Feux de route", "Antibrouillard AV - AR", "Clignotants", "Feux stop", "Feux de recul", "Niveau de carburant", "État des pneumatiques"],
@@ -245,7 +245,7 @@ var PARTS={"FPTSR":{"A":{l:"Cabine / côté gauche",s:["Mécanique","Contrôles 
 function inScope(sec,v,pa){v=v||cur;pa=pa===undefined?part:pa;if(!pa||!PARTS[v]||!PARTS[v][pa])return true;return PARTS[v][pa].s.indexOf(sec)>=0}
 var LVS="Niveaux – avant de démarrer";function isLvl(l){return /^Niveau/.test(l)&&!/tonne|émulseur/i.test(l)}
 function lvlFirst(E){return E.map(function(e){return isLvl(e.l)?Object.assign({},e,{sec:LVS}):e}).sort(function(a,b){return (a.sec==LVS?0:1)-(b.sec==LVS?0:1)})}
-var AFTER={"VSAV":{"Niveaux, pneus, freins et documents":"Mécanique","Contrôles mécaniques":"Niveaux, pneus, freins et documents"}};["VLU","VTU","FPTSR","CCFM","CCGC"].forEach(function(v){AFTER[v]={"Contrôles mécaniques":"Mécanique","Documents":"Contrôles mécaniques"}});["MPR","RMO"].forEach(function(v){AFTER[v]={"Contrôles mécaniques":"Mécanique"}});AFTER.CCFM.Pompe="Documents";
+var AFTER={"VSAV":{"Pneus, freins et documents":"Mécanique","Contrôles mécaniques":"Pneus, freins et documents"}};["VLU","VTU","FPTSR","CCFM","CCGC"].forEach(function(v){AFTER[v]={"Contrôles mécaniques":"Mécanique","Documents":"Contrôles mécaniques"}});["MPR","RMO"].forEach(function(v){AFTER[v]={"Contrôles mécaniques":"Mécanique"}});AFTER.CCFM.Pompe="Documents";
 function secOrder(v,pa,keys){if(!pa||!PARTS[v]||!PARTS[v][pa]){var A=AFTER[v];if(!A)return keys;var o=keys.filter(function(k){return !A[k]});Object.keys(A).forEach(function(k){if(keys.indexOf(k)<0)return;var t=o.indexOf(A[k]);o.splice(t<0?o.length:t+1,0,k)});return o}var o=PARTS[v][pa].s.filter(function(k){return keys.indexOf(k)>=0});return o}
 function plan(w){var n=parseInt(String(w).split("-S")[1],10),b=Math.floor((n-1)/5),q=(n-1)%5;if(q==0)return[{v:"VSAV",x:"Désinfection VSAV",xs:"désinfection"}];if(q==1)return[{v:"FPTSR",p:b%2?"B":"A"}];if(q==2)return[{v:"VLU"},{v:["MPR","RMO","ER"][b%3]}];if(q==3)return[{v:["CCFM","CCFM","CCGC","CCGC"][b%4]}];return[{v:b%2?"LOTS VTU":"VTU"}]}
 var ZONES=["Remise VSAV","Remise incendie","Vestiaires H et F – douches","Couloirs – WC","Foyer","Salle de formation","Standard et salle Ops"],CS={};
@@ -267,7 +267,7 @@ function nk(n){return String(n||"").toLowerCase().normalize("NFD").replace(/[\u0
 function names(){var c={};function add(n){n=String(n||"").trim();if(n.length<2)return;var k=nk(n);if(!c[k])c[k]={n:n,c:0};c[k].c++}AR.forEach(function(a){add(a.by)});hist.forEach(function(a){add(a.by)});for(var x in PB)for(var k in PB[x])add(PB[x][k]&&PB[x][k].by);return Object.keys(c).map(function(k){return c[k]}).sort(function(a,b){return b.c-a.c}).map(function(x){return x.n})}
 function canon(n){var k=nk(n),L=names();for(var i=0;i<L.length;i++)if(nk(L[i])==k)return L[i];return String(n).trim()}
 function setBy(n){by=n;try{localStorage.setItem("inv-by",by)}catch(x){}}
-var APPV="27 · 20/12/2026",FMN="Fait au manomètre",otherName=false,CHEF=["CDC FERNANDEZ"],NOMS_MASQUES=["minou"];
+var APPV="28 · 20/12/2026",FMN="Fait au manomètre",otherName=false,CHEF=["CDC FERNANDEZ"],NOMS_MASQUES=["minou"];
 function nameBox(id){var el=document.getElementById(id);if(!el)return;var iid=id=="pnm"?"pby":"by";
 if(by.trim().length>=2&&!editName){el.innerHTML='<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>👤 <b>'+esc(by)+'</b></span><button class="ib" data-nm="edit">Changer</button></div>'}
 else{var ta=teamWE(W),tn=teamNow(),first=EQ[ta]?ta:EQ[tn]?tn:null,all={},o='<option value="">— Choisir votre nom —</option>';
