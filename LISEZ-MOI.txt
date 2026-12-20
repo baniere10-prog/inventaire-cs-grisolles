@@ -250,3 +250,6 @@ CONTRÔLES MÉCANIQUES (décembre 2026, d'après le cahier « Inventaire véhicu
   section « Pompe » (essai, vannes, auto-protection).
 - MPR : batterie et démarrage, huile, carburant. RMO : niveau d'émulseur.
 - Pression des pneus : 4e bouton « Fait mano » (= OK, regonflé au manomètre, noté dans le rapport).
+- Sur chaque engin à moteur, tous les NIVEAUX sont regroupés en tête de fiche, dans la section
+  « Niveaux – avant de démarrer » (à contrôler moteur arrêté), puis Mécanique, etc. Même ordre
+  dans le récapitulatif et le rapport. (Niveaux tonne à eau et émulseur restent dans « Pompe ».)
