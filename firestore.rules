@@ -46,10 +46,15 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Problèmes résolus : uniquement depuis un appareil administrateur, ajout seulement
+    // Problèmes résolus : uniquement CARBONNEAUX ou CDC FERNANDEZ, depuis un appareil
+    // administrateur activé à leur nom ; ajout seulement
+    function nomAdmin() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.by;
+    }
     match /resolus/{id} {
       allow read: if connecte();
-      allow create: if estAdmin();
+      allow create: if estAdmin() && nomAdmin() in ['CARBONNEAUX', 'CDC FERNANDEZ']
+        && request.resource.data.by == nomAdmin();
       allow update, delete: if false;
     }
 

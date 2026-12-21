@@ -938,8 +938,6 @@ var DEF={
     ["p41", "1 MID pédiatrique"],
     ["p42", "1 Sac colliers SOBER - 5 tailles"],
     ["p43", "1 Aspirateur à mucosités + chargeur"],
-    ["p44", "1 Sac de premiers secours (voir fiche d’inventaire)"],
-    ["p45", "1 Sac d’oxygénothérapie (voir fiche d’inventaire)"],
     ["p46", "1 Poubelle + 1 Poubelle DASRI vide et propre"]
   ],
   "Porte latérale AR droite":[
@@ -2210,7 +2208,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "41 · 21/12/2026",
+var APPV = "43 · 21/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];
@@ -2558,7 +2556,7 @@ function renderProb(m) {
   m.onclick = null;
   m.oninput = null;
   var L = plist(),
-    h = '<div class="card"><h2 style="margin-top:0">Problèmes signalés</h2><small>Manques et pannes relevés, tant qu’ils ne sont pas marqués résolus.<br>🔒 Seuls les administrateurs peuvent marquer un problème comme résolu.</small><div id="pnm"></div></div><div class="card">';
+    h = '<div class="card"><h2 style="margin-top:0">Problèmes signalés</h2><small>Manques et pannes relevés, tant qu’ils ne sont pas marqués résolus.<br>🔒 Seuls CARBONNEAUX et CDC FERNANDEZ peuvent marquer un problème comme résolu.</small><div id="pnm"></div></div><div class="card">';
   if (!L.length) h += "<p>Aucun problème signalé ✔</p>";
   var lv = "";
   L.forEach(function(p) {
@@ -2566,11 +2564,10 @@ function renderProb(m) {
       lv = p.v;
       h += "<h2>" + esc(p.v) + "</h2>"
     }
-    h += '<div class="h"><b>' + esc(p.l) + '</b> <span class="tag" style="background:' + (p.r.s == "hs" ? "var(--ko)" : "var(--wa)") + '">' + (p.r.s == "hs" ? "HS" : "MANQUE") + '</span>' + (p.inop || p.w == "INOP" ? ' <span class="tag" style="background:#5b4b8a">⚡</span>' : '') + (p.appro || p.w == "APPRO" ? ' <span class="tag" style="background:#2f6f73">🔧 Approfondi</span>' : '') + '<br><small>' + esc(p.sec) + " · semaine " + esc(p.w == "INOP" ? "inopiné en cours" : p.w == "APPRO" ? "contrôle approfondi en cours" : p.w.replace("-S", " – S")) + " · " + esc(p.r.by || "—") + " · " + esc(fmt(p.r.at)) + "</small>" + (p.r.n ? "<br><small>« " + esc(p.r.n) + " »</small>" : "") + (!isAdm ? '' : resOpen == p.id ? resForm(p) : '<br><button class="btn" data-id="' + esc(p.id) + '" style="padding:4px 10px;font-size:.8rem;margin-top:4px">✔ Marquer résolu</button>') + '</div>'
+    h += '<div class="h"><b>' + esc(p.l) + '</b> <span class="tag" style="background:' + (p.r.s == "hs" ? "var(--ko)" : "var(--wa)") + '">' + (p.r.s == "hs" ? "HS" : "MANQUE") + '</span>' + (p.inop || p.w == "INOP" ? ' <span class="tag" style="background:#5b4b8a">⚡</span>' : '') + (p.appro || p.w == "APPRO" ? ' <span class="tag" style="background:#2f6f73">🔧 Approfondi</span>' : '') + '<br><small>' + esc(p.sec) + " · semaine " + esc(p.w == "INOP" ? "inopiné en cours" : p.w == "APPRO" ? "contrôle approfondi en cours" : p.w.replace("-S", " – S")) + " · " + esc(p.r.by || "—") + " · " + esc(fmt(p.r.at)) + "</small>" + (p.r.n ? "<br><small>« " + esc(p.r.n) + " »</small>" : "") + (!isAdm ? '' : resOpen == p.id && canResolve() ? resForm(p) : canResolve() ? '<br><button class="btn" data-id="' + esc(p.id) + '" style="padding:4px 10px;font-size:.8rem;margin-top:4px">✔ Marquer résolu</button>' : '') + '</div>'
   });
   m.innerHTML = h + "</div>";
   nameBox("pnm");
-  if (resOpen) nameBox("rnm");
   m.oninput = m.onchange = function(e) {
     if (e.target.closest && e.target.closest(".rsf")) {
       var x = m.querySelector("#rsm");
@@ -2607,13 +2604,8 @@ function renderProb(m) {
         a = m.querySelector("#rsa").value.trim(),
         mg = m.querySelector("#rsm");
       if (!p) return;
-      if (!isAdm) {
-        mg.textContent = "Réservé aux administrateurs.";
-        return
-      }
-      if (by.trim().length < 2) {
-        nameWarn();
-        mg.textContent = "Indiquez votre nom.";
+      if (!canResolve()) {
+        mg.textContent = "Réservé à CARBONNEAUX et CDC FERNANDEZ.";
         return
       }
       if (!a) {
@@ -2627,7 +2619,7 @@ function renderProb(m) {
         label: p.l,
         sec: p.sec,
         etat: p.r.s,
-        by: by,
+        by: admBy,
         action: a,
         uid: uid,
         at: TS()
@@ -2651,8 +2643,15 @@ function renderProb(m) {
   }
 }
 
+// Seules ces personnes peuvent marquer un problème comme résolu (appareil administrateur activé à leur nom)
+var RESOLV = ["CARBONNEAUX", "CDC FERNANDEZ"];
+
+function canResolve() {
+  return isAdm && RESOLV.indexOf(admBy) >= 0
+}
+
 function resForm(p) {
-  return '<div class="rsf" style="margin-top:8px;padding:10px;border:2px solid var(--ok);border-radius:10px"><b>Résoudre : ' + esc(p.l) + '</b><div id="rnm"></div><label style="margin-top:6px">Action réalisée</label><div class="chips">' + ACTS.map(function(a) {
+  return '<div class="rsf" style="margin-top:8px;padding:10px;border:2px solid var(--ok);border-radius:10px"><b>Résoudre : ' + esc(p.l) + '</b><div style="margin-top:4px">👤 ' + esc(admBy) + '</div><label style="margin-top:6px">Action réalisée</label><div class="chips">' + ACTS.map(function(a) {
     return '<button data-act="' + esc(a) + '">' + esc(a) + '</button>'
   }).join("") + '</div><input id="rsa" placeholder="Ex. : remplacé par le n° 12" style="margin-top:6px"><div id="rsm" style="color:var(--ko);font-size:.9rem;margin-top:6px"></div><div class="row" style="margin-top:8px"><button class="btn" id="rsno">Annuler</button><button class="btn pri" id="rsok">Valider la résolution</button></div></div>'
 }

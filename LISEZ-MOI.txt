@@ -316,3 +316,11 @@ VERSION 37 – CORRECTIONS DES FICHES
 - Version 41 : VSAV – la rubrique « Mécanique » du formulaire Google revient sur la fiche du week-end
   (feux, gyrophare, 2 tons, éclairage de zone, projecteur AR, carburant, AdBlue). Restent dans
   l'Approfondi : refroidissement, liquide de frein, lave-glace, pneus, essai des freins.
+- Version 42 : seuls CARBONNEAUX et CDC FERNANDEZ peuvent marquer un problème comme résolu.
+  Il faut que leur téléphone soit activé en mode administrateur À LEUR NOM (lien ?admin, choisir
+  son nom, code administrateur). Le nom enregistré dans la résolution est celui de l'appareil.
+  ⚠ Republier firestore.rules dans la console Firebase (Firestore > Règles > Publier) : c'est
+  la base qui refuse toute résolution venant d'un autre nom.
+  Pour changer la liste : app (RESOLV) ET firestore.rules (resolus).
+- Version 43 : VSAV – lignes « Sac de premiers secours » et « Sac d'oxygénothérapie » retirées
+  (porte latérale AV droite) : leur contenu est vérifié dans les rubriques « Sac 2 en 1 ».
