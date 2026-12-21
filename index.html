@@ -888,7 +888,19 @@ pre {
 var DEF={
 "VSAV":{
   "Mécanique":[
-    ["p11", "Niveau de carburant"]
+    ["p0", "Gyrophare"],
+    ["p1", "2 tons"],
+    ["p2", "Éclairage de zone"],
+    ["p3", "Feux de position"],
+    ["p4", "Feux de croisement"],
+    ["p5", "Feux de route"],
+    ["p6", "Antibrouillard AV - AR"],
+    ["p7", "Clignotants"],
+    ["p8", "Feux de recul"],
+    ["p9", "Feux stop"],
+    ["p10", "Projecteur AR"],
+    ["p11", "Niveau de carburant"],
+    ["p12", "Niveau AdBlue"]
   ],
   "Cabine":[
     ["p13", "1 GHV CA"],
@@ -1562,18 +1574,6 @@ var PHS={"Sac 2 en 1": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 var DEFX={
 "VSAV":{
   "Mécanique":[
-    ["p0", "Gyrophare"],
-    ["p1", "2 tons"],
-    ["p2", "Éclairage de zone"],
-    ["p3", "Feux de position"],
-    ["p4", "Feux de croisement"],
-    ["p5", "Feux de route"],
-    ["p6", "Antibrouillard AV - AR"],
-    ["p7", "Clignotants"],
-    ["p8", "Feux de recul"],
-    ["p9", "Feux stop"],
-    ["p10", "Projecteur AR"],
-    ["p12", "Niveau AdBlue"],
     ["p158", "Niveau de liquide de refroidissement"],
     ["p159", "Niveau de liquide de frein"],
     ["p160", "Niveau de lave-glace"],
@@ -2210,7 +2210,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "40 · 21/12/2026",
+var APPV = "41 · 21/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];

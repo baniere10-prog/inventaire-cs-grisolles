@@ -313,3 +313,6 @@ VERSION 37 – CORRECTIONS DES FICHES
   Tout le reste (éclairage, gyrophare, deux tons, autres niveaux, pneus, freins, kilométrage,
   heures pompe, treuil, attelage) est passé dans l'onglet « 🔧 Approfondi », section « Mécanique »
   (y compris pour les remorques MPR, RMO et ER).
+- Version 41 : VSAV – la rubrique « Mécanique » du formulaire Google revient sur la fiche du week-end
+  (feux, gyrophare, 2 tons, éclairage de zone, projecteur AR, carburant, AdBlue). Restent dans
+  l'Approfondi : refroidissement, liquide de frein, lave-glace, pneus, essai des freins.
