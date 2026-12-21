@@ -307,3 +307,9 @@ VERSION 37 – CORRECTIONS DES FICHES
   GHV CDG retiré ; kit de premiers secours avec le pictogramme 📅 Péremption.
 - VTU : mêmes niveaux que la VLU ; GHV CDG retiré.
 - Version 38 : niveau d'huile moteur ajouté sur la VLU et le VTU (avec les autres niveaux).
+- Version 39 : pictogramme 📅 Péremption sur tous les kits du VSAV (AEV, section de membre,
+  accouchement, voie veineuse, soluté, BAVU adulte et pédiatrique), du VTU et de la VLU.
+- Version 40 : sur les fiches du week-end, la mécanique se limite au niveau de carburant.
+  Tout le reste (éclairage, gyrophare, deux tons, autres niveaux, pneus, freins, kilométrage,
+  heures pompe, treuil, attelage) est passé dans l'onglet « 🔧 Approfondi », section « Mécanique »
+  (y compris pour les remorques MPR, RMO et ER).
