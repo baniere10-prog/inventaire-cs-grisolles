@@ -1111,6 +1111,9 @@ var DEF={
     ["p7", "Feux stop"],
     ["p8", "Feux de recul"],
     ["p9", "Niveau de carburant"],
+    ["n1", "Niveau de liquide de refroidissement"],
+    ["n2", "Niveau de lave-glace"],
+    ["n3", "Niveau d’huile moteur"],
     ["p10", "État des pneumatiques"]
   ],
   "Habitacle véhicule":[
@@ -1118,9 +1121,8 @@ var DEF={
     ["p12", "Clé autoroute"],
     ["p13", "1 GHV EQ"],
     ["p14", "1 GHV CA"],
-    ["p15", "1 GHV CDG"],
     ["p16", "1 Télécommande portail"],
-    ["p17", "1 Kit de premiers secours"],
+    ["p17", "1 Kit de premiers secours - DATE À CONTRÔLER"],
     ["p18", "1 Boîte de gants taille L"],
     ["p19", "1 Boîte de gants taille XL"],
     ["p20", "Badge autoroute"],
@@ -1145,12 +1147,14 @@ var DEF={
     ["p6", "Feux stop"],
     ["p7", "Feux de recul"],
     ["p8", "Niveau de carburant"],
+    ["n1", "Niveau de liquide de refroidissement"],
+    ["n2", "Niveau de lave-glace"],
+    ["n3", "Niveau d’huile moteur"],
     ["p9", "État des pneumatiques"]
   ],
   "Cabine véhicule":[
     ["p10", "1 GHV CA"],
     ["p11", "2 GHV EQ"],
-    ["p12", "1 GHV CDG"],
     ["p13", "Carte carburant"],
     ["p14", "1 Kit de premiers secours"],
     ["p15", "1 Boîte de gants taille L"],
@@ -1221,13 +1225,14 @@ var DEF={
     ["p33", "6 Dossards ARI"],
     ["p34", "2 Cagoules d’évacuation"],
     ["p35", "2 Anneaux d’amarrage"],
-    ["p36", "6 Pièces faciales"],
-    ["p37", "4 Bouteilles de réserve"],
+    ["p36", "7 Pièces faciales (dont 1 araignée)"],
+    ["p37", "6 Bouteilles de réserve"],
     ["p38", "2 Commandes en sac"],
     ["p39", "4 Lampes portatives"],
     ["p40", "1 Lot de bord avec cric"],
     ["p41", "4 GHV EQ"],
     ["p42", "1 Sac oxygénothérapie + DSA"],
+    ["n1", "DSA : électrodes et batterie - DATE À CONTRÔLER"],
     ["p43", "1 Sac tableau contrôleur"],
     ["p44", "2 Packs de bouteilles d’eau"],
     ["p45", "1 Paire de gants de feu"],
@@ -1293,6 +1298,10 @@ var DEF={
     ["p99", "1 Tuyau 70 - 10 m"],
     ["p100", "1 Tuyau 110 - 10 m"],
     ["p101", "1 Cale de roue"]
+  ],
+  "Fonctionnement matériel – côté gauche":[
+    ["n2", "Essai du moto-ventilateur"],
+    ["n3", "Essai des 3 spots d’éclairage"]
   ],
   "Compartiment droit côté cabine":[
     ["p102", "1 Vérin grand modèle"],
@@ -1369,13 +1378,14 @@ var DEF={
     ["p161", "Essai de pompe"],
     ["p162", "Manipulation des vannes"]
   ],
-  "Fonctionnement matériel":[
+  "Fonctionnement matériel – côté droit":[
     ["p163", "Essai de l’écarteur"],
     ["p164", "Essai des cisailles"],
     ["p165", "Essai du vérin GM"],
     ["p166", "Essai du vérin PM"],
     ["p167", "Essai tronçonneuse"],
-    ["p168", "Essai disqueuse thermique"]
+    ["p168", "Essai disqueuse thermique"],
+    ["n4", "Essai des 2 triangles de signalisation"]
   ]
 },
 "CCFM":{
@@ -1941,11 +1951,11 @@ var PARTS = {
     "FPTSR": {
       "A": {
         l: "Cabine / côté gauche",
-        s: ["Mécanique", "Cabine avant", "Cabine arrière", "Compartiment gauche côté cabine", "Compartiment gauche centre", "Compartiment gauche arrière", "Pompe", "Ajouts"]
+        s: ["Mécanique", "Cabine avant", "Cabine arrière", "Compartiment gauche côté cabine", "Compartiment gauche centre", "Compartiment gauche arrière", "Fonctionnement matériel – côté gauche", "Pompe", "Ajouts"]
       },
       "B": {
         l: "Côté droit, toit et arrière",
-        s: ["Mécanique", "Coffre de toit", "Toit", "Compartiment droit côté cabine", "Compartiment droit centre", "Compartiment droit arrière", "Arrière du véhicule", "Fonctionnement matériel", "Pompe", "Ajouts"]
+        s: ["Mécanique", "Coffre de toit", "Toit", "Compartiment droit côté cabine", "Compartiment droit centre", "Compartiment droit arrière", "Arrière du véhicule", "Fonctionnement matériel – côté droit", "Pompe", "Ajouts"]
       }
     }
   },
@@ -2188,7 +2198,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "35 · 20/12/2026",
+var APPV = "38 · 21/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];
@@ -3394,8 +3404,12 @@ function commitVal(v, E, nb, nc, full, anom) {
   cur = null;
   items = {};
   meta = {};
-  view = "home";
-  mode = "hebdo";
+  // après un contrôle approfondi, on revient à la liste de l'onglet Approfondi
+  if (mode == "appro") view = "check";
+  else {
+    view = "home";
+    mode = "hebdo"
+  }
   render();
   window.scrollTo(0, 0)
 }
@@ -3937,11 +3951,11 @@ function teamWE(w) {
 }
 
 function teamLbl(c) {
-  return c && EQ[c] ? "Équipe " + c : c == "G" ? "Équipe mixte – voyage de l’amicale" : c == "F" ? "Pas d’équipe désignée" : "calendrier 2027 seulement"
+  return c && EQ[c] ? "Équipe " + c : c == "G" ? "Équipe mixte – voyage de l’amicale" : c == "F" ? "Équipe 5 (dernière astreinte)" : "calendrier 2027 seulement"
 }
 
 function teamSub(c) {
-  return c == "G" ? "Personnel de plusieurs équipes : choisissez votre nom dans la liste complète." : c == "F" ? "Pas d’équipe désignée sur le calendrier." : ""
+  return c == "G" ? "Personnel de plusieurs équipes : choisissez votre nom dans la liste complète." : c == "F" ? "Dernière astreinte de l’équipe 5 avant le retour à 4 équipes : choisissez votre nom dans la liste complète." : ""
 }
 
 function weNote(w) {

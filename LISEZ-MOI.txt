@@ -181,7 +181,7 @@ PAGE DE GARDE « CE WEEK-END » (décembre 2026)
 - Planning : équipe d'astreinte de chaque week-end.
 - Choix du nom : les membres de l'équipe d'astreinte sont proposés en premier.
 - Chaque inventaire validé enregistre l'équipe d'astreinte (visible dans le rapport et l'e-mail).
-- 1er au 3 janvier : pas d'équipe désignée. 9 au 20 mai : équipe mixte (voyage de l'amicale, personnel de plusieurs équipes) ;
+- 1er au 3 janvier 2027 : équipe 5 (dernière astreinte, puis retour à 4 équipes). 9 au 20 mai : équipe mixte (voyage de l'amicale, personnel de plusieurs équipes) ;
   week-end du 8-9 mai : Équipe 3 le vendredi et le samedi, dimanche 9 en équipe mixte. Les inventaires et le nettoyage restent prévus.
 - Avant le 1er janvier 2027 : « calendrier 2027 seulement ».
 - Admin > « Remise à zéro des compteurs » : repart de zéro (tâches, en cours, problèmes,
@@ -293,4 +293,17 @@ VERSION 35 – UN SEUL FICHIER, COMME AU DÉBUT
 - Contrôle technique et assurance : dans l'onglet « 🔧 Approfondi » (section « Documents »,
   en tête de fiche) pour VSAV, VLU, VTU, FPTSR, CCFM, CCGC. Plus sur la fiche du week-end.
 - En cas de photo illisible, l'appli affiche 🚒 au lieu d'un cadre vide.
+- Après validation d'un contrôle approfondi, l'appli revient à l'onglet « 🔧 Approfondi ».
+  E-mail : objet « Contrôle approfondi … » (recoller envoi-inventaire.gs dans Apps Script puis
+  « Déployer > Gérer les déploiements > modifier > Nouvelle version » pour en profiter).
 
+VERSION 37 – CORRECTIONS DES FICHES
+- FPTSR : 7 pièces faciales (dont 1 araignée) ; 6 bouteilles de réserve ; nouvelle ligne
+  « DSA : électrodes et batterie » avec le pictogramme 📅 Péremption (date à contrôler).
+  Côté gauche : nouvelle section « Fonctionnement matériel – côté gauche » (essai du
+  moto-ventilateur, essai des 3 spots d'éclairage). Côté droit : « Fonctionnement matériel –
+  côté droit » avec en plus l'essai des 2 triangles de signalisation.
+- VLU : niveaux de liquide de refroidissement et de lave-glace (en tête, avec le carburant) ;
+  GHV CDG retiré ; kit de premiers secours avec le pictogramme 📅 Péremption.
+- VTU : mêmes niveaux que la VLU ; GHV CDG retiré.
+- Version 38 : niveau d'huile moteur ajouté sur la VLU et le VTU (avec les autres niveaux).
