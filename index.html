@@ -15,6 +15,12 @@
   </script>
   <title>Inventaire hebdo – CS Grisolles</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <!-- Aperçu quand le lien est partagé (WhatsApp, SMS…) -->
+  <meta property="og:title" content="🚒 Inventaire CS Grisolles">
+  <meta property="og:description" content="Appli des inventaires des engins et du casernement. Touchez pour l'ouvrir puis l'installer sur votre téléphone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://baniere10-prog.github.io/inventaire-cs-grisolles/icon-512.png">
+  <meta name="description" content="Appli des inventaires des engins et du casernement du CS Grisolles.">
   <meta name="theme-color" content="#c8102e">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2230,7 +2236,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "45 · 21/12/2026",
+var APPV = "46 · 21/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];

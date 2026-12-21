@@ -327,3 +327,5 @@ VERSION 37 – CORRECTIONS DES FICHES
 - Version 44 : VSAV – Dakin : « si ouvert, contrôler la date » (au lieu de « inscrire la date »).
 - Version 45 : le choix Auto / Clair / Sombre est gardé dans la mémoire du navigateur et dans un
   cookie d'un an, et appliqué dès l'ouverture (plus de flash de l'autre thème au démarrage).
+- Version 46 : aperçu soigné quand le lien est partagé sur WhatsApp (titre, texte, logo).
+  Si l'adresse du site change, mettre à jour l'adresse de l'image dans la balise og:image.
