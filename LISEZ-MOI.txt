@@ -324,3 +324,6 @@ VERSION 37 – CORRECTIONS DES FICHES
   Pour changer la liste : app (RESOLV) ET firestore.rules (resolus).
 - Version 43 : VSAV – lignes « Sac de premiers secours » et « Sac d'oxygénothérapie » retirées
   (porte latérale AV droite) : leur contenu est vérifié dans les rubriques « Sac 2 en 1 ».
+- Version 44 : VSAV – Dakin : « si ouvert, contrôler la date » (au lieu de « inscrire la date »).
+- Version 45 : le choix Auto / Clair / Sombre est gardé dans la mémoire du navigateur et dans un
+  cookie d'un an, et appliqué dès l'ouverture (plus de flash de l'autre thème au démarrage).

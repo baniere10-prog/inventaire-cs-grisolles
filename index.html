@@ -4,6 +4,15 @@
 
 <head>
   <meta charset="utf-8">
+  <script>
+    // Mode clair / sombre choisi : appliqué tout de suite, avant l'affichage (mémoire du navigateur + cookie)
+    (function() {
+      var t;
+      try { t = localStorage.getItem("inv-th") } catch (e) {}
+      if (!t) { var m = document.cookie.match(/(?:^|; )inv-th=(light|dark|auto)/); t = m && m[1] }
+      if (t == "light" || t == "dark") document.documentElement.setAttribute("data-theme", t)
+    })();
+  </script>
   <title>Inventaire hebdo – CS Grisolles</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#c8102e">
@@ -956,7 +965,7 @@ var DEF={
   ],
   "Cellule – Tiroir rouge centre":[
     ["p57", "2 Rouleaux de sparadrap"],
-    ["p58", "2 Dakin - si ouvert, inscrire la date - DATE À CONTRÔLER"],
+    ["p58", "2 Dakin - si ouvert, contrôler la date - DATE À CONTRÔLER"],
     ["p59", "1 Paquet de compresses non stériles"],
     ["p60", "5 Paquets de compresses stériles"],
     ["p61", "2 Bandes coton 5 / 10 / 15 cm"],
@@ -1843,20 +1852,33 @@ var W = week(new Date()),
 document.getElementById("wk").textContent = "S" + W.split("-S")[1];
 var TH = ["auto", "light", "dark"],
   th = "auto";
+// Le choix clair / sombre / auto est gardé dans la mémoire du navigateur (localStorage) et dans un cookie d'un an
 try {
-  th = localStorage.getItem("inv-th") || "auto"
+  th = localStorage.getItem("inv-th") || ""
 } catch (e) {}
+if (TH.indexOf(th) < 0) {
+  var thc = document.cookie.match(/(?:^|; )inv-th=(light|dark|auto)/);
+  th = thc ? thc[1] : "auto"
+}
+
+function saveTh() {
+  try {
+    localStorage.setItem("inv-th", th)
+  } catch (e) {}
+  try {
+    document.cookie = "inv-th=" + th + ";max-age=31536000;path=/;SameSite=Lax"
+  } catch (e) {}
+}
 
 function applyTh() {
   if (th == "auto") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", th);
   document.getElementById("thm").textContent = th == "auto" ? "🌗 Auto" : th == "light" ? "☀️ Clair" : "🌙 Sombre"
 }
+saveTh();
 document.getElementById("thm").onclick = function() {
   th = TH[(TH.indexOf(th) + 1) % 3];
-  try {
-    localStorage.setItem("inv-th", th)
-  } catch (e) {}
+  saveTh();
   applyTh()
 };
 applyTh();
@@ -2208,7 +2230,7 @@ function setBy(n) {
     localStorage.setItem("inv-by", by)
   } catch (x) {}
 }
-var APPV = "43 · 21/12/2026",
+var APPV = "45 · 21/12/2026",
   FMN = "Fait au manomètre",
   otherName = false,
   CHEF = ["CDC FERNANDEZ"];
